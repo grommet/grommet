@@ -1190,7 +1190,7 @@ const DateTimeInput = forwardRef(
       theme.dateTimeInput?.icon?.calendar || GrommetCalendarIcon;
     const dropTarget = containerRef.current;
     const generatedId = useId();
-    const dropId = `${id || generatedId}__drop`;
+    const dropId = dropProps?.id ?? `${id || generatedId}__drop`;
 
     const hiddenInput = name ? (
       <input
@@ -1231,7 +1231,7 @@ const DateTimeInput = forwardRef(
               date={getCalendarDate(sections)}
               initialFocus={inline ? undefined : 'days'}
               onSelect={disabled || readOnly ? undefined : handleCalendarSelect}
-              locale={locale}
+              locale={locale || undefined}
               {...calendarProps}
             />
           </Box>

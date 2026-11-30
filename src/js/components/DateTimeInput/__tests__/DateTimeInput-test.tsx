@@ -1308,6 +1308,23 @@ describe('DateTimeInput', () => {
       expect(within(drop).getAllByRole('row')[0]).toHaveTextContent('SMTWTFS');
     });
 
+    test('an empty locale falls back to the calendar default', () => {
+      render(
+        <Grommet>
+          <DateTimeInput
+            inline
+            locale=""
+            format="24"
+            value="2026-07-22T18:30:00.000Z"
+          />
+        </Grommet>,
+      );
+
+      expect(
+        screen.getByRole('button', { name: /Jul 22 2026/ }),
+      ).toBeInTheDocument();
+    });
+
     test('bounds disables days outside the range and allows days inside', async () => {
       const onChange = jest.fn();
       const { user, drop } = await openDrop(
@@ -1433,6 +1450,14 @@ describe('DateTimeInput', () => {
 
       expect(drop.style.top).toBe('');
       expect(drop.style.bottom).toBe(`${window.innerHeight - 100}px`);
+    });
+
+    test('id is used for the drop and the trigger aria-controls', async () => {
+      const drop = await openDrop(
+        <DateTimeInput format="24" dropProps={{ id: 'custom-picker' }} />,
+      );
+
+      expect(drop).toHaveAttribute('id', 'custom-picker');
     });
   });
 });

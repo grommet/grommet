@@ -1,13 +1,22 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
 
 import { Box, Text } from 'grommet';
 import { DateTimeInput } from '../index';
 
+const meta: Meta<typeof DateTimeInput> = {
+  title: 'Input/DateTimeInput/Calendar and drop props',
+  component: DateTimeInput,
+};
+
+export default meta;
+type Story = StoryObj<typeof DateTimeInput>;
+
 const ISO = '2020-07-22T18:30:00.000Z';
 
-export const CalendarAndDrop = () => {
+const CalendarAndDropExample = () => {
   const [value, setValue] = React.useState(ISO);
   const [emptyValue, setEmptyValue] = React.useState<string>();
 
@@ -64,8 +73,7 @@ export const CalendarAndDrop = () => {
   );
 };
 
-CalendarAndDrop.storyName = 'Calendar and drop props';
-
-export default {
-  title: 'Input/DateTimeInput/Calendar and drop props',
+export const CalendarAndDrop: Story = {
+  name: 'Calendar and drop props',
+  render: () => <CalendarAndDropExample />,
 };
