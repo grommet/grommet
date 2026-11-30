@@ -665,7 +665,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/plugin-syntax-jsx@npm:^7.25.9, @babel/plugin-syntax-jsx@npm:^7.27.1, @babel/plugin-syntax-jsx@npm:^7.29.7":
+"@babel/plugin-syntax-jsx@npm:^7.27.1, @babel/plugin-syntax-jsx@npm:^7.29.7":
   version: 7.29.7
   resolution: "@babel/plugin-syntax-jsx@npm:7.29.7"
   dependencies:
@@ -2235,13 +2235,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hpe-design/icons-grommet@npm:^1.1.0":
-  version: 1.2.0
-  resolution: "@hpe-design/icons-grommet@npm:1.2.0"
+"@hpe-design/icons-grommet@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "@hpe-design/icons-grommet@npm:1.3.0"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     styled-components: ^6.0.0
-  checksum: 10c0/2caf21c4a8c3d937d5c7be9155e8baf16bed3f6ce2785cb1f8b1573fb39bc0d4d8796a1bb8aafb988a74a97fad948ca53b6db47e1796070170a033f77ecb6392
+  checksum: 10c0/7c4c571b8d7f3ae2654c18ba147d3ea289d6f2a5edbbcf514d88092106c9e1f7942a9045f474ee2d1ae697bb49e67973ccff74380dfc4d662341710c072f3e93
   languageName: node
   linkType: hard
 
@@ -5616,18 +5616,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"babel-plugin-styled-components@npm:^2.3.1":
-  version: 2.3.1
-  resolution: "babel-plugin-styled-components@npm:2.3.1"
+"babel-plugin-styled-components@npm:^2.4.0":
+  version: 2.4.0
+  resolution: "babel-plugin-styled-components@npm:2.4.0"
   dependencies:
     "@babel/helper-annotate-as-pure": "npm:^7.25.9"
     "@babel/helper-module-imports": "npm:^7.25.9"
-    "@babel/plugin-syntax-jsx": "npm:^7.25.9"
     picomatch: "npm:^4.0.2"
   peerDependencies:
-    "@babel/core": ^7.0.0
+    "@babel/core": ^7.0.0 || ^8.0.0
     styled-components: ">= 2"
-  checksum: 10c0/ffb0e94bacac281eedd21686bf49405238b00d9bcd7eb9d46dc9b61f4aa4bf6a0ca6cd383610188d15870fd54df6091ca68d3f29bb1510d3d623019e509cf303
+  checksum: 10c0/ad7050717c79899a350b5615d0e8c1ea79a4ed5ac192b2fdd0a493c08a06ee99737b48b9dc5bfcc63c18d058d641433fc311dcd818b4639ccae3ddafef6a9d39
   languageName: node
   linkType: hard
 
@@ -6168,9 +6167,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chromatic@npm:^18.13.9":
-  version: 18.13.9
-  resolution: "chromatic@npm:18.13.9"
+"chromatic@npm:^18.15.4":
+  version: 18.15.4
+  resolution: "chromatic@npm:18.15.4"
   dependencies:
     semver: "npm:^7.3.5"
   peerDependencies:
@@ -6193,7 +6192,7 @@ __metadata:
     chroma: dist/bin.cjs
     chromatic: dist/bin.cjs
     chromatic-cli: dist/bin.cjs
-  checksum: 10c0/7143b876f4de81b18ba11c06a7a9d72f2d7f9673897ab5ae643d3a5e134e652d39a3eeaae7e53c546de81ed38709a1273e143d69afa1bb28b0a642509b6e8d99
+  checksum: 10c0/297be6d184a2be295df2eaa5dad11e88db78a4ee6294c404560a16b42ea606e33503a7cdca8e2f7c394a616e5e514967c19791840e3c3fa5b4c578b1c8eb403f
   languageName: node
   linkType: hard
 
@@ -7376,6 +7375,16 @@ __metadata:
     graceful-fs: "npm:^4.2.4"
     tapable: "npm:^2.3.3"
   checksum: 10c0/fea1f02aa89793fecfd3ab0764be988fdf10dd5147ef65548726d918e68e3b9cf84224de37387356b54eee69363e4d59d9624dd7be9a23a0b1f568c46fa7a8a2
+  languageName: node
+  linkType: hard
+
+"enhanced-resolve@npm:^5.27.0":
+  version: 5.27.0
+  resolution: "enhanced-resolve@npm:5.27.0"
+  dependencies:
+    graceful-fs: "npm:^4.2.4"
+    tapable: "npm:^2.3.3"
+  checksum: 10c0/13bf96a1d49fdd752b8583c3f93e8afeca88f8e6ec9c5db7335d06b292839010ea66583d6dffe56728c6ec4491d840d393b8f44bbe02dcdb87645a3f891c65c3
   languageName: node
   linkType: hard
 
@@ -8936,10 +8945,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"globals@npm:^17.13.0":
-  version: 17.13.0
-  resolution: "globals@npm:17.13.0"
-  checksum: 10c0/8371d9e4e5581640141b5cce70a098edd765d2e3ab063b14998e590698071e0afb4a4a6739ccfbdcbdeb2565c5553697ba07d95703c51039912cf341a7dba7a7
+"globals@npm:^17.14.0":
+  version: 17.14.0
+  resolution: "globals@npm:17.14.0"
+  checksum: 10c0/422d17c24e87170d4aa566b97a53339ae451c2f4d78512594a7ca951cdb939bc4a85c10071e6dcf77ca63de48713a77f2e71eb9214e44880233dff2090e92731
   languageName: node
   linkType: hard
 
@@ -9030,17 +9039,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"grommet-theme-hpe@npm:^8.2.0":
-  version: 8.2.0
-  resolution: "grommet-theme-hpe@npm:8.2.0"
+"grommet-theme-hpe@npm:^8.3.0":
+  version: 8.3.0
+  resolution: "grommet-theme-hpe@npm:8.3.0"
   dependencies:
-    "@hpe-design/icons-grommet": "npm:^1.1.0"
-    hpe-design-tokens: "npm:^2.3.0"
+    "@hpe-design/icons-grommet": "npm:^1.3.0"
+    hpe-design-tokens: "npm:^2.5.0"
   peerDependencies:
-    grommet: ^2.57.0
+    grommet: ^2.59.0
     react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
     styled-components: ^6.0.0
-  checksum: 10c0/8c3834bf0cbf9e46e072ff7c0805da8d8119e9017b5e5f434e0d77d6c9e427c4e27c745eb70198fd2506f9fe99a6aba698b73f551668b106efefcfdaca17d057
+  checksum: 10c0/1021f430a84ba3d50d3fb16109899ff8a7ba4db4507d57ed91bbbf453eb5c59d539fff4640402ba4fdae0e3f0f0002646f1a7356e416ffb73f4f916f08294a3b
   languageName: node
   linkType: hard
 
@@ -9086,10 +9095,10 @@ __metadata:
     babel-core: "npm:^7.0.0-bridge.0"
     babel-jest: "npm:^30.5.2"
     babel-loader: "npm:^10.1.1"
-    babel-plugin-styled-components: "npm:^2.3.1"
+    babel-plugin-styled-components: "npm:^2.4.0"
     babel-plugin-transform-imports: "npm:^2.0.0"
     bundlesize2: "npm:^0.0.35"
-    chromatic: "npm:^18.13.9"
+    chromatic: "npm:^18.15.4"
     clean-webpack-plugin: "npm:^4.0.0"
     copy-webpack-plugin: "npm:^14.0.0"
     copyfiles: "npm:^2.4.1"
@@ -9107,9 +9116,9 @@ __metadata:
     eslint-plugin-react-hooks: "npm:^7.1.1"
     eslint-plugin-testing-library: "npm:^7.16.3"
     fs-extra: "npm:^11.4.1"
-    globals: "npm:^17.13.0"
+    globals: "npm:^17.14.0"
     grommet-icons: "npm:^4.14.0"
-    grommet-theme-hpe: "npm:^8.2.0"
+    grommet-theme-hpe: "npm:^8.3.0"
     jest: "npm:^30.5.2"
     jest-axe: "npm:^11.0.0"
     jest-cli: "npm:^30.5.2"
@@ -9131,7 +9140,7 @@ __metadata:
     simple-git: "npm:^3.36.0"
     storybook: "npm:^10.6.9"
     storybook-dark-mode: "npm:^5.0.0"
-    styled-components: "npm:^6.6.0"
+    styled-components: "npm:^6.7.0"
     tarball-extract: "npm:^0.0.6"
     testcafe: "npm:^3.7.8"
     testcafe-react-selectors: "npm:^5.0.3"
@@ -9139,8 +9148,8 @@ __metadata:
     ts-jest: "npm:^29.4.15"
     ts-loader: "npm:^9.6.2"
     typescript: "npm:^5.9.3"
-    webpack: "npm:^5.112.2"
-    webpack-cli: "npm:^7.2.3"
+    webpack: "npm:^5.113.0"
+    webpack-cli: "npm:^7.3.1"
     webpack-dev-server: "npm:^6.1.0"
   peerDependencies:
     react: ^16.6.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -9304,10 +9313,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hpe-design-tokens@npm:^2.3.0":
-  version: 2.4.0
-  resolution: "hpe-design-tokens@npm:2.4.0"
-  checksum: 10c0/d992425d723749e3a243877f5d5b6f6d038ca9647a08ecdf2ee33965a0f2ad3bf78a1406382990b7a20be1550559b05dc8aec8265ce9f5226395390c22779e82
+"hpe-design-tokens@npm:^2.5.0":
+  version: 2.5.0
+  resolution: "hpe-design-tokens@npm:2.5.0"
+  checksum: 10c0/9823d5687cb59084b4b2f9fb58eee6772cfb9f33ddc2ee8c7d6f5e014893aac3e602d54e65a6b45d6975b20204add4016ab1d3af97ea58b9795737bbac989bce
   languageName: node
   linkType: hard
 
@@ -11638,6 +11647,52 @@ __metadata:
   languageName: node
   linkType: hard
 
+"minimizer-webpack-plugin@npm:^5.14.0":
+  version: 5.14.1
+  resolution: "minimizer-webpack-plugin@npm:5.14.1"
+  dependencies:
+    jest-worker: "npm:^27.4.5"
+    schema-utils: "npm:^4.8.5"
+    terser: "npm:^5.51.0"
+  peerDependencies:
+    webpack: ^5.1.0
+  peerDependenciesMeta:
+    "@minify-html/node":
+      optional: true
+    "@napi-rs/image":
+      optional: true
+    "@swc/core":
+      optional: true
+    "@swc/css":
+      optional: true
+    "@swc/html":
+      optional: true
+    clean-css:
+      optional: true
+    cssnano:
+      optional: true
+    csso:
+      optional: true
+    esbuild:
+      optional: true
+    html-minifier-terser:
+      optional: true
+    imagemin:
+      optional: true
+    lightningcss:
+      optional: true
+    postcss:
+      optional: true
+    sharp:
+      optional: true
+    svgo:
+      optional: true
+    uglify-js:
+      optional: true
+  checksum: 10c0/5effe05ea9cd1d17b0532c1abd550bba2be533f5e185cd91d5c3f62dbf566b5bedca043f35a3d401dd7c329e044c2a48e5352f2a2736a322b37589ccbdc963b0
+  languageName: node
+  linkType: hard
+
 "minipass@npm:^4.2.4":
   version: 4.2.8
   resolution: "minipass@npm:4.2.8"
@@ -13285,12 +13340,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rechoir@npm:^0.8.0":
-  version: 0.8.0
-  resolution: "rechoir@npm:0.8.0"
-  dependencies:
-    resolve: "npm:^1.20.0"
-  checksum: 10c0/1a30074124a22abbd5d44d802dac26407fa72a0a95f162aa5504ba8246bc5452f8b1a027b154d9bdbabcd8764920ff9333d934c46a8f17479c8912e92332f3ff
+"rechoir@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "rechoir@npm:1.0.0"
+  checksum: 10c0/ead38482b4017c51785d5826f9b79a56e2fb6021d4adbc2b13c6a8c748d59e5a45845972f2ce6ef412edd0722d8fa1bc17c77ca244525a97f2aebe51729dd947
   languageName: node
   linkType: hard
 
@@ -13510,7 +13563,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"resolve@npm:^1.14.2, resolve@npm:^1.20.0, resolve@npm:^1.22.1, resolve@npm:^1.22.11, resolve@npm:^1.22.8":
+"resolve@npm:^1.14.2, resolve@npm:^1.22.1, resolve@npm:^1.22.11, resolve@npm:^1.22.8":
   version: 1.22.13
   resolution: "resolve@npm:1.22.13"
   dependencies:
@@ -13540,7 +13593,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"resolve@patch:resolve@npm%3A^1.14.2#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.20.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.11#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.8#optional!builtin<compat/resolve>":
+"resolve@patch:resolve@npm%3A^1.14.2#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.1#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.11#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.22.8#optional!builtin<compat/resolve>":
   version: 1.22.13
   resolution: "resolve@patch:resolve@npm%3A1.22.13#optional!builtin<compat/resolve>::version=1.22.13&hash=c3c19d"
   dependencies:
@@ -13753,6 +13806,25 @@ __metadata:
   bin:
     schema-utils: bin/schema-utils.js
   checksum: 10c0/b18b816e5628adb6a703883dbbb672aa3368e6462e16097c9df16d9ca192e41191b98c1b63b6cf18b0ee17a7223268ec9ca76935e8c50337cfa8484d3d289eea
+  languageName: node
+  linkType: hard
+
+"schema-utils@npm:^4.8.2, schema-utils@npm:^4.8.5":
+  version: 4.8.5
+  resolution: "schema-utils@npm:4.8.5"
+  dependencies:
+    "@types/json-schema": "npm:^7.0.15"
+    ajv: "npm:^8.20.0"
+    ajv-formats: "npm:^3.0.1"
+    ajv-keywords: "npm:^5.1.0"
+  peerDependencies:
+    webpack: ^5.0.0
+  peerDependenciesMeta:
+    webpack:
+      optional: true
+  bin:
+    schema-utils: bin/schema-utils.js
+  checksum: 10c0/fc8b01eef99310cb51efdc7af01d3c00a663f3f1a8f5971165a108ff27a7d1e2eb9300e947456de60bfcd5384a0892ce14054ab64b692fc9c1f60aef97c30d56
   languageName: node
   linkType: hard
 
@@ -14391,9 +14463,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"styled-components@npm:^6.6.0":
-  version: 6.6.0
-  resolution: "styled-components@npm:6.6.0"
+"styled-components@npm:^6.7.0":
+  version: 6.7.0
+  resolution: "styled-components@npm:6.7.0"
   dependencies:
     "@emotion/is-prop-valid": "npm:1.4.0"
     "@types/stylis": "npm:4.2.7"
@@ -14412,7 +14484,7 @@ __metadata:
       optional: true
     react-native:
       optional: true
-  checksum: 10c0/7496a42169119fd042344875fb9247599674df1b884b78a10a03d415a638192432009ed6f9c542db7c898e5ee6292a2cdb887252e0ea4b513361635aa49d3a55
+  checksum: 10c0/31b2036002d139068d5a71f9229608cf90579ca0da802153048c8c96c38f2dcf2f05e15d27539e02b150d58ba7c1fa9834a8275ccbfd6157b17a8a13571b67f1
   languageName: node
   linkType: hard
 
@@ -14494,6 +14566,13 @@ __metadata:
   version: 2.3.3
   resolution: "tapable@npm:2.3.3"
   checksum: 10c0/47992e861053f861154e92fb4a98ac4ab47b6463717e60792dd1e8c755da0c4964cd8bb68c308a9066d6da89000b6310457b4d5d985c30de4ccc29066068cc17
+  languageName: node
+  linkType: hard
+
+"tapable@npm:^2.3.4":
+  version: 2.3.4
+  resolution: "tapable@npm:2.3.4"
+  checksum: 10c0/63be31c49fabdcf51bba1ba9b5864ec2b60e50b67b23b510f664e3df3e337899e66797198a722bf03240ab96732f327619672ce3c5402439fd9fa3079be2db06
   languageName: node
   linkType: hard
 
@@ -15679,6 +15758,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"watchpack@npm:^2.6.4":
+  version: 2.6.4
+  resolution: "watchpack@npm:2.6.4"
+  dependencies:
+    graceful-fs: "npm:^4.1.2"
+  checksum: 10c0/246dde04213b2dbd99cbb9cd9a210018a05a8d1384119793489b1487106cfccf9050e30d13ef2221c2bac991f136d7d40661057c9000ba94ac5301238778a45d
+  languageName: node
+  linkType: hard
+
 "webidl-conversions@npm:^3.0.0":
   version: 3.0.1
   resolution: "webidl-conversions@npm:3.0.1"
@@ -15700,19 +15788,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack-cli@npm:^7.2.3":
-  version: 7.2.3
-  resolution: "webpack-cli@npm:7.2.3"
+"webpack-cli@npm:^7.3.1":
+  version: 7.3.1
+  resolution: "webpack-cli@npm:7.3.1"
   dependencies:
     "@discoveryjs/json-ext": "npm:^1.1.0"
     commander: "npm:^14.0.3"
-    cross-spawn: "npm:^7.0.6"
     envinfo: "npm:^7.21.0"
-    import-local: "npm:^3.2.0"
     interpret: "npm:^3.1.1"
-    rechoir: "npm:^0.8.0"
+    rechoir: "npm:^1.0.0"
     webpack-merge: "npm:^6.0.1"
   peerDependencies:
+    "@bomb.sh/tab": ^0.0.22
     js-yaml: ^4.0.0 || ^5.0.0
     json5: ^2.2.3
     toml: ^3.0.0 || ^4.0.0 || ^5.0.0
@@ -15720,6 +15807,8 @@ __metadata:
     webpack-bundle-analyzer: ^4.0.0 || ^5.0.0
     webpack-dev-server: ^5.0.0 || ^6.0.0
   peerDependenciesMeta:
+    "@bomb.sh/tab":
+      optional: true
     js-yaml:
       optional: true
     json5:
@@ -15732,7 +15821,7 @@ __metadata:
       optional: true
   bin:
     webpack-cli: bin/cli.js
-  checksum: 10c0/f8f573c10ac4a3fbcace2ec5cb7ee68e227c4af1f5f551de0cc199f0e3580dbd51506769032fb402dfbc910d4a59ef7345484eff39b3eced805a6cf31a153577
+  checksum: 10c0/97cc3c47d910f8766b9e629ca43ffc255ae6db54ca07fc23378f885ec0e5c9f84be70b175f3eccb382f07e284693b61ca15e9f99e32cd0f7aa8c341110208bed
   languageName: node
   linkType: hard
 
@@ -15845,6 +15934,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"webpack-sources@npm:^3.7.1":
+  version: 3.7.1
+  resolution: "webpack-sources@npm:3.7.1"
+  checksum: 10c0/5d47cfa230e28ecb4d67f618d6e30e3b8ad0aa0ca8bec7515540f371e740a54505f1807689c9041150dd0dd637425102c92e308c00f8d3c17d5f3e3d26cb56c2
+  languageName: node
+  linkType: hard
+
 "webpack-virtual-modules@npm:^0.6.0, webpack-virtual-modules@npm:^0.6.2":
   version: 0.6.2
   resolution: "webpack-virtual-modules@npm:0.6.2"
@@ -15852,7 +15948,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:5, webpack@npm:^5.112.2":
+"webpack@npm:5":
   version: 5.112.2
   resolution: "webpack@npm:5.112.2"
   dependencies:
@@ -15879,6 +15975,35 @@ __metadata:
   bin:
     webpack: bin/webpack.js
   checksum: 10c0/e3b299c0ce691f22d9c9bd75731f6406d9fb5166c20eb0f61f5a4f8f59c55ddddda9b4633a0348c272dfded407735b8d20311bc8a5d6d13d80d0088440e93283
+  languageName: node
+  linkType: hard
+
+"webpack@npm:^5.113.0":
+  version: 5.113.0
+  resolution: "webpack@npm:5.113.0"
+  dependencies:
+    "@types/estree": "npm:^1.0.8"
+    "@types/json-schema": "npm:^7.0.15"
+    "@webassemblyjs/ast": "npm:^1.14.1"
+    "@webassemblyjs/wasm-edit": "npm:^1.14.1"
+    "@webassemblyjs/wasm-parser": "npm:^1.14.1"
+    browserslist: "npm:^4.28.1"
+    chrome-trace-event: "npm:^1.0.2"
+    enhanced-resolve: "npm:^5.27.0"
+    events: "npm:^3.2.0"
+    graceful-fs: "npm:^4.2.11"
+    mime-db: "npm:^1.54.0"
+    minimizer-webpack-plugin: "npm:^5.14.0"
+    schema-utils: "npm:^4.8.2"
+    tapable: "npm:^2.3.4"
+    watchpack: "npm:^2.6.4"
+    webpack-sources: "npm:^3.7.1"
+  peerDependenciesMeta:
+    webpack-cli:
+      optional: true
+  bin:
+    webpack: bin/webpack.js
+  checksum: 10c0/dfd4ec1b3098b6718e95b58ac68c9aa344c9ff66de30b13fafd6e35fecb7e0b6ceb8ed183da8e0a79c73b15747d64548aa34f4dd1e71b3be80672bd4300c9b85
   languageName: node
   linkType: hard
 
