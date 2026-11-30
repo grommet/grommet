@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import { render, screen } from '@testing-library/react';
+import { axe } from 'jest-axe';
+import 'jest-axe/extend-expect';
 import 'jest-styled-components';
 import '@testing-library/jest-dom';
 import React from 'react';
@@ -15,16 +17,46 @@ import { TextInput } from '../../TextInput';
 // Form's useFormField() resolves the error as `disabled ? undefined : error`.
 // The default FormContext useFormField() needs to behave the same way.
 describe('FormField disabled error', () => {
+  test('disabled and enabled fields with errors are accessible', async () => {
+    const { container } = render(
+      <Grommet>
+        <FormField
+          label="Disabled field"
+          htmlFor="disabled-accessibility"
+          disabled
+          error="Invalid value"
+        >
+          <TextInput id="disabled-accessibility" />
+        </FormField>
+        <FormField
+          label="Enabled field"
+          htmlFor="enabled-accessibility"
+          error="Invalid value"
+        >
+          <TextInput id="enabled-accessibility" />
+        </FormField>
+      </Grommet>,
+    );
+
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
   test('outside of a Form, a disabled FormField suppresses the error', () => {
     render(
       <Grommet>
-        <FormField htmlFor="disabled-outside" disabled error="Invalid value">
+        <FormField
+          htmlFor="disabled-outside"
+          disabled
+          error="Invalid value"
+          info="Helpful information"
+        >
           <TextInput id="disabled-outside" name="disabled-outside" />
         </FormField>
       </Grommet>,
     );
 
     expect(screen.queryByText('Invalid value')).toBeNull();
+    expect(screen.getByText('Helpful information')).toBeInTheDocument();
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
   });
 
@@ -37,6 +69,7 @@ describe('FormField disabled error', () => {
             name="disabled-inside"
             disabled
             error="Invalid value"
+            info="Helpful information"
           >
             <TextInput id="disabled-inside" name="disabled-inside" />
           </FormField>
@@ -45,6 +78,7 @@ describe('FormField disabled error', () => {
     );
 
     expect(screen.queryByText('Invalid value')).toBeNull();
+    expect(screen.getByText('Helpful information')).toBeInTheDocument();
     expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
   });
 
