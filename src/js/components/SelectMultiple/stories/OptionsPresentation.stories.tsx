@@ -57,7 +57,7 @@ const OptionsPresentationExample = () => {
             placeholder="Choose options"
           />
         </FormField>
-        <FormField
+        {/* <FormField
           label="Option B - Inline presentation"
           name="inline"
           help="8 options, hugs inline content"
@@ -94,7 +94,7 @@ const OptionsPresentationExample = () => {
             dropHeight="medium"
             placeholder="Choose options"
           />
-        </FormField>
+        </FormField> */}
         <FormField label="Notes" name="notes">
           <TextInput />
         </FormField>
