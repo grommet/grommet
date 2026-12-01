@@ -1072,6 +1072,7 @@ export const generate = (baseSpacing = 24, scale = 6) => {
     dateInput: {
       button: {
         margin: 'small',
+        pad: 'small',
       },
       container: {
         round: 'xxsmall',
