@@ -125,7 +125,7 @@ exports[`StarRating StarRating has default value 1`] = `
             class="c4"
             id="1"
             name="test"
-            tabindex="0"
+            tabindex="-1"
             type="radio"
             value="1"
           />
@@ -192,10 +192,11 @@ exports[`StarRating StarRating has default value 1`] = `
           class="c3 "
         >
           <input
+            checked=""
             class="c4"
             id="3"
             name="test"
-            tabindex="-1"
+            tabindex="0"
             type="radio"
             value="3"
           />
