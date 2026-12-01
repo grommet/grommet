@@ -414,6 +414,27 @@ describe('List', () => {
 
     expect(asFragment()).toMatchSnapshot();
   });
+
+  test('primaryKey render function without itemKey gives unique keys', () => {
+    const errorSpy = jest.spyOn(console, 'error').mockImplementation();
+
+    render(
+      <Grommet>
+        <List
+          data={[{ name: 'Alan' }, { name: 'Bryan' }, { name: 'Chris' }]}
+          primaryKey={(item) => <Text weight="bold">{item.name}</Text>}
+        />
+      </Grommet>,
+    );
+
+    expect(screen.getByText('Alan')).toBeInTheDocument();
+    expect(screen.getByText('Chris')).toBeInTheDocument();
+    const keyWarnings = errorSpy.mock.calls.filter((call) =>
+      call.some((arg) => String(arg).includes('same key')),
+    );
+    errorSpy.mockRestore();
+    expect(keyWarnings).toHaveLength(0);
+  });
 });
 
 describe('List events', () => {
