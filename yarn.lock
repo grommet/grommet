@@ -9041,7 +9041,7 @@ __metadata:
 
 "grommet-theme-hpe@https://github.com/grommet/grommet-theme-hpe/tarball/stable":
   version: 8.3.1
-  resolution: "grommet-theme-hpe@https://github.com/grommet/grommet-theme-hpe.git#commit=6d614d9f754a1b9a3dd7b57c2c53ce068d400270"
+  resolution: "grommet-theme-hpe@https://github.com/grommet/grommet-theme-hpe.git#commit=b472a9509332867a45b24f74bbc9980e5ad6013a"
   dependencies:
     "@hpe-design/icons-grommet": "npm:^1.3.0"
     hpe-design-tokens: "npm:^2.5.0"
@@ -9049,7 +9049,7 @@ __metadata:
     grommet: ^2.59.0
     react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
     styled-components: ^6.0.0
-  checksum: 10c0/c2aae3b87438d13095ec397c7b56d41b96d6068dfd20288284e708a5f40dcd228d21bc793df64fb93fe7b8265bc630538ba28e142bd987e8fe06025e7972f1a7
+  checksum: 10c0/c8e0bc374557cb9dc0c6673e99757e27d6a169e176a9d3b42df984de425d834a733d8d23c4b49950f1be132d4dde17e6d414a18b41e732e655db585093d16d3e
   languageName: node
   linkType: hard
 
