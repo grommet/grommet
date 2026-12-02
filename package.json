@@ -125,7 +125,7 @@
     "eslint-plugin-testing-library": "^7.16.3",
     "fs-extra": "^11.4.1",
     "globals": "^17.14.0",
-    "grommet-theme-hpe": "^8.3.1",
+    "grommet-theme-hpe": "https://github.com/grommet/grommet-theme-hpe/tarball/stable",
     "jest": "^30.5.2",
     "jest-axe": "^11.0.0",
     "jest-cli": "^30.5.2",

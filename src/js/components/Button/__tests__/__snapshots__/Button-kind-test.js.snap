@@ -1490,10 +1490,6 @@ exports[`Button kind button with transparent background 1`] = `
   padding: 48px;
 }
 
-.c1[role='radiogroup']>label {
-  padding: 5px 12px;
-}
-
 .c5 {
   display: flex;
   box-sizing: border-box;
@@ -1503,10 +1499,6 @@ exports[`Button kind button with transparent background 1`] = `
   min-height: 0;
   flex-direction: column;
   padding: 48px;
-}
-
-.c5[role='radiogroup']>label {
-  padding: 5px 12px;
 }
 
 .c3 {
