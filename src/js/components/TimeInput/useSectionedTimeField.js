@@ -350,8 +350,11 @@ export const useSectionedTimeField = ({
             // If second digit is valid for next section, apply it there
             if (digit >= nextMinValue && digit <= nextMaxValue) {
               setSectionValue(nextSection, digit);
-              // Now move to section after that
-              return moveSection(2);
+              // Now move to the section after that, but don't wrap past the
+              // last section during digit entry
+              const isNextSectionLast =
+                currentSectionIndex + 1 === sectionOrder.length - 1;
+              return moveSection(isNextSectionLast ? 1 : 2);
             }
           }
 

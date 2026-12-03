@@ -2070,6 +2070,33 @@ describe('TimeInput', () => {
     });
   });
 
+  test('stays on the last section when an invalid hour overflows into it', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="24" defaultValue="07:30" />
+      </Grommet>,
+    );
+
+    const input = getSegment('hours');
+    await user.click(input);
+    // "25" is invalid for HH, so HH=02 and the 5 overflows into MM.
+    // MM is the last section, so focus should stay there instead of
+    // wrapping back to HH.
+    await user.keyboard('{Home}25');
+
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:05');
+    });
+
+    // Typing more digits should edit MM, not HH
+    await user.keyboard('42');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:42');
+    });
+  });
+
   test('does not modify typed minute values that do not match minuteStep', async () => {
     const user = userEvent.setup();
 
