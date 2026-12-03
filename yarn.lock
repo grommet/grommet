@@ -8944,9 +8944,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"grommet-theme-hpe@npm:^8.3.0":
-  version: 8.3.0
-  resolution: "grommet-theme-hpe@npm:8.3.0"
+"grommet-theme-hpe@npm:^8.3.2":
+  version: 8.3.2
+  resolution: "grommet-theme-hpe@npm:8.3.2"
   dependencies:
     "@hpe-design/icons-grommet": "npm:^1.3.0"
     hpe-design-tokens: "npm:^2.5.0"
@@ -8954,7 +8954,7 @@ __metadata:
     grommet: ^2.59.0
     react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
     styled-components: ^6.0.0
-  checksum: 10c0/1021f430a84ba3d50d3fb16109899ff8a7ba4db4507d57ed91bbbf453eb5c59d539fff4640402ba4fdae0e3f0f0002646f1a7356e416ffb73f4f916f08294a3b
+  checksum: 10c0/3c8e0b23abe6c08ee9e2b8de8702db9be3e95310ac544f2c4043e32c04605fd12f7ae1741ffaac9eabe62ba1ac3fcb1f3816cec67c5473af8de96b5d68cfff90
   languageName: node
   linkType: hard
 
@@ -9023,7 +9023,7 @@ __metadata:
     fs-extra: "npm:^11.4.1"
     globals: "npm:^17.14.0"
     grommet-icons: "npm:^4.14.0"
-    grommet-theme-hpe: "npm:^8.3.0"
+    grommet-theme-hpe: "npm:^8.3.2"
     jest: "npm:^30.5.2"
     jest-axe: "npm:^11.0.0"
     jest-cli: "npm:^30.5.2"
