@@ -2,7 +2,7 @@ version: 2.1
 defaults: &defaults
   working_directory: ~/grommet-ci
   docker:
-    - image: cimg/node:22.15.0-browsers
+    - image: cimg/node:22.22.2-browsers
 jobs:
   checkout:
     <<: *defaults
