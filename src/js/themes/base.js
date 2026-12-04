@@ -1097,6 +1097,7 @@ export const generate = (baseSpacing = 24, scale = 6) => {
         },
       },
       drop: {
+        // height: undefined,
         pad: 'small',
         gap: 'small',
         border: {
