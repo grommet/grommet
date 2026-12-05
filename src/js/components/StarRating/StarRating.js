@@ -14,7 +14,13 @@ const StyledStarRatingBox = styled(Box)`
   ${(props) => props.focus && focusStyle()};
 `;
 
-const StarRating = ({ name, defaultValue, value: valueProp, ...rest }) => {
+const StarRating = ({
+  name,
+  defaultValue,
+  onChange,
+  value: valueProp,
+  ...rest
+}) => {
   const formContext = useContext(FormContext);
   const { theme } = useThemeValue();
   const usingKeyboard = useKeyboard();
@@ -23,6 +29,13 @@ const StarRating = ({ name, defaultValue, value: valueProp, ...rest }) => {
     value: valueProp,
     initialValue: defaultValue ?? 0,
   });
+  const { inForm } = formContext.useFormField({});
+  // Inside a Form with a name, RadioButtonGroup reads the same form value, so
+  // it is already in sync and passing value would write it into the form.
+  // Otherwise, drive RadioButtonGroup with our value so the checked radio
+  // matches the rendered stars. 0 (no rating) maps to '' so the first radio
+  // stays reachable with the Tab key.
+  const radioValue = inForm && name ? undefined : value || '';
   const SelectedIcon = theme.starRating?.icons?.selected || Star;
   const UnselectedIcon = theme.starRating?.icons?.unselected || StarOutline;
 
@@ -32,13 +45,17 @@ const StarRating = ({ name, defaultValue, value: valueProp, ...rest }) => {
   }
   return (
     <RadioButtonGroup
-      name={name}
       direction="row"
       options={options}
-      onChange={(event) => {
-        setValue(event.value);
-      }}
       {...rest}
+      name={name}
+      value={radioValue}
+      onChange={(event) => {
+        // always update the internal value first so the stars render, then
+        // notify the caller. The caller's onChange must not replace this.
+        setValue(event.value);
+        if (onChange) onChange(event);
+      }}
     >
       {(option, { focus }) => (
         <StyledStarRatingBox focus={focus && usingKeyboard}>
