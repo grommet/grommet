@@ -172,6 +172,8 @@ const MaskedInput = forwardRef(
       onChange,
       onFocus,
       onKeyDown,
+      onKeyUp,
+      onSelect,
       placeholder,
       plain,
       reverse,
@@ -258,6 +260,32 @@ const MaskedInput = forwardRef(
       },
       [inputRef],
     );
+
+    const moveCaretBeforeSuffix = (event) => {
+      const input = event.currentTarget;
+      const { selectionStart, selectionEnd } = input;
+      if (
+        event.defaultPrevented ||
+        event.nativeEvent.isComposing ||
+        input.readOnly ||
+        selectionStart === null ||
+        selectionStart !== selectionEnd
+      ) {
+        return;
+      }
+
+      // Only trailing fixed parts are a suffix. Separators before another
+      // editable part must still allow the caret to advance.
+      let suffixIndex = mask.length;
+      while (suffixIndex > 0 && mask[suffixIndex - 1].fixed) {
+        suffixIndex -= 1;
+      }
+
+      const suffix = valueParts[suffixIndex];
+      if (suffixIndex > 0 && suffix && selectionStart > suffix.beginIndex) {
+        input.setSelectionRange(suffix.beginIndex, suffix.beginIndex);
+      }
+    };
 
     const [mouseMovedSinceLastKey, setMouseMovedSinceLastKey] = useState();
 
@@ -422,7 +450,10 @@ const MaskedInput = forwardRef(
           onUp={onPreviousOption}
           onDown={showDrop ? onNextOption : () => setShowDrop(true)}
           onEnter={onSelectOption}
-          onKeyDown={onKeyDown}
+          onKeyDown={(event) => {
+            if (onKeyDown) onKeyDown(event);
+            if (event.key === 'Backspace') moveCaretBeforeSuffix(event);
+          }}
         >
           <StyledMaskedInput
             ref={inputRef}
@@ -456,6 +487,14 @@ const MaskedInput = forwardRef(
               if (onBlur) onBlur(event);
             }}
             onChange={onChangeInput}
+            onKeyUp={(event) => {
+              if (onKeyUp) onKeyUp(event);
+              moveCaretBeforeSuffix(event);
+            }}
+            onSelect={(event) => {
+              if (onSelect) onSelect(event);
+              moveCaretBeforeSuffix(event);
+            }}
           />
         </Keyboard>
         {showDrop &&
