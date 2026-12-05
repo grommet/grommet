@@ -78,7 +78,12 @@ describe('Carousel', () => {
      * - Simulating click on the next arrow button
      * - Expecting "Slide Two" to be visible
      */
-    const nextButton = screen.getByRole('button', { name: /Go to slide 2/i });
+    const nextButton = screen
+      .getAllByRole('button', { name: /Go to slide 2/i })
+      .find((button) => !button.hasAttribute('disabled'));
+    if (!nextButton) {
+      throw new Error('Enabled next arrow not found');
+    }
 
     await user.click(nextButton);
     act(() => {
