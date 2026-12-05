@@ -247,6 +247,47 @@ describe('Carousel', () => {
     );
   });
 
+  test('arrow labels identify wrap-around target slides', () => {
+    const slides = [
+      <div key="one">Slide One</div>,
+      <div key="two">Slide Two</div>,
+      <div key="three">Slide Three</div>,
+      <div key="four">Slide Four</div>,
+    ];
+
+    const { unmount } = render(
+      <Grommet>
+        <Carousel controls="arrows" wrap>
+          {slides}
+        </Carousel>
+      </Grommet>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Go to slide 4' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Go to slide 2' }),
+    ).toBeInTheDocument();
+
+    unmount();
+
+    render(
+      <Grommet>
+        <Carousel initialChild={3} controls="arrows" wrap>
+          {slides}
+        </Carousel>
+      </Grommet>,
+    );
+
+    expect(
+      screen.getByRole('button', { name: 'Go to slide 3' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Go to slide 1' }),
+    ).toBeInTheDocument();
+  });
+
   test('controlled component', async () => {
     const { asFragment } = render(
       <Grommet>

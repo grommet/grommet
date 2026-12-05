@@ -366,7 +366,7 @@ exports[`Carousel basic 1`] = `
         class="c3 c4"
       >
         <button
-          aria-label="Go to slide 0"
+          aria-label="Go to slide 2"
           class="c5"
           disabled=""
           type="button"
@@ -835,7 +835,7 @@ exports[`Carousel basic without grommet wrapper 1`] = `
       class="c2 c3"
     >
       <button
-        aria-label="Go to slide 0"
+        aria-label="Go to slide 2"
         class="c4"
         disabled=""
         type="button"
@@ -1231,7 +1231,7 @@ exports[`Carousel controlled component 1`] = `
         class="c3 c9"
       >
         <button
-          aria-label="Go to slide 3"
+          aria-label="Go to slide 1"
           class="c10"
           disabled=""
           type="button"
