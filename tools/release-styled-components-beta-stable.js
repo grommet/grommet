@@ -1,6 +1,8 @@
+// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
+// SPDX-License-Identifier: Apache-2.0
 import del from 'del';
 import fs from 'fs-extra';
-import git from 'simple-git';
+import { simpleGit as git } from 'simple-git';
 import path from 'path';
 
 const repoURL = `https://${process.env.GH_TOKEN}@github.com/grommet/grommet.git`;
@@ -10,7 +12,6 @@ const localDist = path.resolve('dist');
 if (process.env.CI) {
   del(localFolder).then(() => {
     git()
-      .silent(false)
       .clone(repoURL, localFolder)
       .then(() => git(localFolder).checkout('styled-components-beta-stable'))
       .then(() => del([`${localFolder}/**/*`]))
