@@ -229,8 +229,11 @@ export interface GrommetProps {
         skipTo?: string;
       };
       stepper?: {
+        completed?: string;
+        error?: string;
         progress?: string;
         step?: string;
+        subStep?: string;
       };
       tabs?: {
         nextTab?: string;

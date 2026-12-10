@@ -28,6 +28,7 @@ import {
   AlignType,
   WidthType,
   HeightType,
+  ThicknessType,
 } from '../utils';
 
 import { AnchorProps } from '../components/Anchor/index';
@@ -315,53 +316,63 @@ type DigitalTexts =
   | 'xxlarge'
   | string;
 
-type ContainerExtend = {
+type ContainerExtend = BoxPartThemeType & {
   container?: {
     extend?: ExtendType;
   };
-  hover?: {
-    background?: BackgroundType;
-    border?: {
-      color?: ColorType;
-    };
-  };
+  error?: BoxStateThemeType;
+  hover?: BoxStateThemeType;
 };
 
-interface StepperStateType {
-  indicator?: {
+interface StepType {
+  indicator?: BoxPartThemeType & {
     icon?: React.ReactNode | Icon;
     iconSize?: string;
-    background?: BackgroundType;
+    size?: string;
     color?: ColorType;
-    border?: ColorType;
-    substep?: {
-      iconSize?: string;
-    };
-    hover?: {
-      background?: BackgroundType;
-      border?: ColorType;
-      color?: ColorType;
-    };
+    align?: AlignType;
+    justify?:
+      | 'around'
+      | 'between'
+      | 'center'
+      | 'end'
+      | 'evenly'
+      | 'start'
+      | 'stretch';
   };
-  label?: TextProps;
-}
-
-interface StepperHelperTextStateType extends StepperStateType {
-  helperText?: {
-    color?: ColorType;
+  button?: BoxPartThemeType & {
+    gap?: GapType;
   };
-}
-
-interface StepperStatusStateType extends StepperStateType {
+  label?: TextThemeType;
+  description?: TextThemeType;
+  errorText?: TextThemeType;
+  disabledReason?: TextThemeType;
+  children?: BoxPartThemeType & {
+    gap?: GapType;
+  };
   connector?: {
+    // line type?
     color?: ColorType;
+    thickness?: ThicknessType;
+    gap?: GapType;
   };
+  // Interaction states
+  hover?: StepType;
 }
-
-interface StepperStatusWithHelperTextStateType extends StepperStatusStateType {
-  helperText?: {
-    color?: ColorType;
+interface StepperThemeType extends StepType {
+  container?: BoxPartThemeType & {
+    gap?: GapType | { row?: GapType; column?: GapType };
   };
+  subStep?: Omit<StepType, 'children'>;
+  vertical?: StepType;
+  // Application States
+  pending?: StepType;
+  current?: StepType;
+  currentCompleted?: StepType;
+  completed?: StepType;
+  error?: StepType;
+  currentError?: StepType;
+  disabled?: StepType;
 }
 
 type TimeInputOptionThemeType = {
@@ -584,8 +595,11 @@ export interface ThemeType {
       background?: BackgroundType;
       color?: ColorType;
     };
-    input?: {
+    input?: BoxPartThemeType & {
+      disabled?: BoxStateThemeType;
       extend?: ExtendType;
+      focus?: BoxStateThemeType;
+      hover?: BoxStateThemeType;
       padding?:
         | string
         | {
@@ -601,12 +615,8 @@ export interface ThemeType {
         size?: string;
         weight?: number | string;
       };
-      readOnly?: {
-        background?: BackgroundType;
-        border?: {
-          color?: ColorType;
-        };
-      };
+      placeholder?: TextThemeType;
+      readOnly?: BoxStateThemeType;
       weight?: number | string;
     };
     opacity?: {
@@ -897,6 +907,15 @@ export interface ThemeType {
     width?: string;
   };
   checkBox?: {
+    control?: BoxPartThemeType & {
+      hover?: BoxStateThemeType;
+      selected?: BoxStateThemeType & {
+        hover?: BoxStateThemeType;
+      };
+    };
+    container?: BoxPartThemeType & {
+      hover?: BoxStateThemeType;
+    };
     border?: {
       color?: ColorType;
       width?: string;
@@ -906,6 +925,7 @@ export interface ThemeType {
     };
     check?: {
       extend?: ExtendType;
+      /** @deprecated Use checkBox.control.round instead. */
       radius?: string;
       thickness?: string;
     };
@@ -916,6 +936,7 @@ export interface ThemeType {
       border?: {
         color?: ColorType;
       };
+      /** @deprecated Use checkBox.container.hover.background instead. */
       background?: {
         color?: ColorType;
       };
@@ -929,6 +950,7 @@ export interface ThemeType {
       checked?: React.ReactNode | Icon;
       indeterminate?: any;
     };
+    /** @deprecated Use checkBox.container.pad instead. */
     pad?: PadType;
     size?: string;
     toggle?: {
@@ -1111,6 +1133,7 @@ export interface ThemeType {
       };
     };
     drop?: {
+      height?: string;
       pad?: PadType;
       gap?: GapType;
       border?: {
@@ -1293,6 +1316,7 @@ export interface ThemeType {
     gap?: GapType;
   };
   formField?: {
+    background?: BackgroundType;
     border?: BorderType & {
       error?: {
         color?: ColorType;
@@ -1363,7 +1387,7 @@ export interface ThemeType {
         color?: ColorType;
       };
     };
-    checkBox?: ContainerExtend & { pad?: PadType };
+    checkBox?: ContainerExtend;
     checkBoxGroup?: ContainerExtend;
     textArea?: ContainerExtend;
     textInput?: ContainerExtend;
@@ -1371,10 +1395,12 @@ export interface ThemeType {
     maskedInput?: ContainerExtend;
     selectMultiple?: ContainerExtend;
     dateInput?: ContainerExtend;
+    dateTimeInput?: ContainerExtend;
     timeInput?: ContainerExtend;
     fileInput?: ContainerExtend;
     radioButton?: ContainerExtend;
     radioButtonGroup?: ContainerExtend;
+    rangeInput?: ContainerExtend;
     rangeSelector?: ContainerExtend;
     starRating?: ContainerExtend;
     thumbsRating?: ContainerExtend;
@@ -1957,30 +1983,47 @@ export interface ThemeType {
     };
   };
   radioButton?: {
-    extend?: ExtendType;
-    container?: {
+    control?: BoxPartThemeType & {
+      hover?: BoxStateThemeType;
+      selected?: BoxStateThemeType & {
+        hover?: BoxStateThemeType;
+      };
+    };
+    container?: BoxPartThemeType & {
+      hover?: BoxStateThemeType;
       extend?: ExtendType;
     };
+    /** @deprecated Use radioButton.control.background instead. */
     background?: {
       color?: ColorType;
     };
     border?: {
+      /** @deprecated Use radioButton.control.border.color instead. */
       color?: ColorType;
+      /** @deprecated Use radioButton.control.border.size instead. */
       width?: string;
     };
     check?: {
       color?: ColorType;
       extend?: ExtendType;
+      /** @deprecated Use radioButton.control.round instead. */
       radius?: string;
+      /** @deprecated Use radioButton.control.selected.background instead. */
       background?: {
         color?: ColorType;
       };
     };
+    /** @deprecated Use radioButton.control.selected.border.color instead. */
     color?: ColorType;
     hover?: {
       border?: {
+        /**
+         * @deprecated Use radioButton.control.hover.border.color and
+         * radioButton.control.selected.hover.border.color instead.
+         */
         color?: ColorType;
       };
+      /** @deprecated Use radioButton.container.hover.background instead. */
       background?: {
         color?: ColorType;
       };
@@ -1997,6 +2040,7 @@ export interface ThemeType {
     font?: {
       weight?: number | string;
     };
+    extend?: ExtendType;
   };
   nameValueList?: {
     gap?: {
@@ -2169,6 +2213,7 @@ export interface ThemeType {
       unselected?: React.ReactNode | Icon;
     };
   };
+  stepper?: StepperThemeType;
   thumbsRating?: {
     dislike?: {
       color?: ColorType;
@@ -2249,58 +2294,6 @@ export interface ThemeType {
       medium?: number;
       large?: number;
     };
-  };
-  stepper?: {
-    indicator?: {
-      size?: string;
-      border?: {
-        width?: string;
-      };
-    };
-    label?: {
-      size?: string;
-      substep?: {
-        size?: string;
-      };
-    };
-    connector?: {
-      stroke?: {
-        width?: string;
-      };
-    };
-    description?: TextProps;
-    helperText?: {
-      size?: string;
-      color?: ColorType;
-    };
-    button?: {
-      pad?: EdgeSizeType;
-    };
-    horizontal?: {
-      connector?: {
-        margin?: EdgeSizeType;
-      };
-      button?: {
-        gap?: GapType;
-      };
-    };
-    vertical?: {
-      button?: {
-        gap?: GapType;
-      };
-    };
-    hover?: {
-      background?: BackgroundType;
-      border?: ColorType;
-    };
-    // States: [component].[state].[element].[property]
-    pending?: StepperStatusStateType;
-    current?: StepperStateType;
-    currentCompleted?: StepperStateType;
-    completed?: StepperStatusStateType;
-    error?: StepperStatusWithHelperTextStateType;
-    currentError?: StepperHelperTextStateType;
-    disabled?: StepperStatusWithHelperTextStateType;
   };
   table?: {
     caption?: {
