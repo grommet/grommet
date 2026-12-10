@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React from 'react';
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import 'jest-styled-components';
 
@@ -9,6 +9,7 @@ import 'jest-axe/extend-expect';
 import 'regenerator-runtime/runtime';
 
 import { Grommet } from '../../Grommet';
+import { ThemeType } from '../../../themes';
 import { CheckBoxGroup } from '..';
 
 describe('CheckBoxGroup', () => {
@@ -245,5 +246,26 @@ describe('CheckBoxGroup', () => {
     );
 
     expect(asFragment()).toMatchSnapshot();
+  });
+
+  test('theme container extend', () => {
+    const customTheme: ThemeType = {
+      checkBoxGroup: {
+        container: {
+          extend: 'border: 1px solid red;',
+        },
+      },
+    };
+
+    render(
+      <Grommet theme={customTheme}>
+        <CheckBoxGroup options={['First', 'Second']} />
+      </Grommet>,
+    );
+
+    expect(screen.getByRole('group')).toHaveStyleRule(
+      'border',
+      '1px solid red',
+    );
   });
 });
