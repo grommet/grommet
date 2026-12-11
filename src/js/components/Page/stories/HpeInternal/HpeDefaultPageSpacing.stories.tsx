@@ -5,10 +5,31 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import { Grommet, Heading, Page, PageContent, Paragraph } from 'grommet';
 
-import { hpePageSpacingTheme } from './HpePageSpacingTheme';
+import { hpe } from 'grommet-theme-hpe';
+import type { ThemeType } from 'grommet/themes';
+import { deepMerge } from 'grommet/utils';
+
+const hpePageSpacingTheme: ThemeType = deepMerge(hpe, {
+  page: {
+    container: {
+      pad: { top: 'large', bottom: 'large' },
+    },
+  },
+  pageHeader: {
+    pad: { top: 'none', bottom: 'none' },
+    size: {
+      small: {
+        pad: { top: 'none', bottom: 'none' },
+      },
+      large: {
+        pad: { top: 'none', bottom: 'none' },
+      },
+    },
+  },
+});
 
 const meta: Meta<typeof Page> = {
-  title: 'Internal HPE/Page/Default padding',
+  title: 'Internal HPE/Page/Custom Themed/Default padding',
   component: Page,
 };
 
