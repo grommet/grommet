@@ -965,7 +965,9 @@ export interface ThemeType {
     };
   };
   checkBoxGroup?: {
-    container?: BoxProps;
+    container?: BoxProps & {
+      extend?: ExtendType;
+    };
   };
   clock?: {
     analog?: {
@@ -1133,6 +1135,7 @@ export interface ThemeType {
       };
     };
     drop?: {
+      height?: string;
       pad?: PadType;
       gap?: GapType;
       border?: {
