@@ -2090,11 +2090,88 @@ describe('TimeInput', () => {
       expect(getDisplayInput()).toHaveValue('02:05');
     });
 
-    // Typing more digits should edit MM, not HH
+    // The 5 is the first digit of MM, so the next digit completes MM
+    await user.keyboard('3');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:53');
+    });
+
+    // Typing more digits should still edit MM, not HH
     await user.keyboard('42');
     await waitFor(() => {
       expect(getDisplayInput()).toHaveValue('02:42');
     });
+    expect(getSegment('minutes')).toHaveFocus();
+  });
+
+  test('treats an overflowed digit as the first digit of the next section', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="24" defaultValue="07:30" />
+      </Grommet>,
+    );
+
+    await user.click(getSegment('hours'));
+    // "24" is invalid for HH, so HH=02 and the 4 overflows into MM as its
+    // first digit. The next digit completes MM instead of replacing it.
+    await user.keyboard('{Home}24');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:04');
+    });
+    expect(getSegment('minutes')).toHaveFocus();
+
+    await user.keyboard('5');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:45');
+    });
+    expect(getSegment('minutes')).toHaveFocus();
+  });
+
+  test('keeps focus on minutes when an invalid 12-hour value overflows into them', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="12" defaultValue="09:30" />
+      </Grommet>,
+    );
+
+    await user.click(getSegment('hours'));
+    // "15" is invalid for a 12-hour HH, so HH=01 and the 5 overflows into
+    // MM as its first digit. Focus stays on MM to allow its second digit.
+    await user.keyboard('{Home}15');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('01:05 AM');
+    });
+    expect(getSegment('minutes')).toHaveFocus();
+
+    // The second digit completes MM, then focus moves on to AM/PM
+    await user.keyboard('3');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('01:53 AM');
+    });
+    expect(getSegment('meridiem')).toHaveFocus();
+  });
+
+  test('moves past minutes when an overflowed digit completes them', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="12" defaultValue="09:30" />
+      </Grommet>,
+    );
+
+    await user.click(getSegment('hours'));
+    // "17" is invalid for a 12-hour HH, so HH=01 and MM=07. No two-digit
+    // minute can start with 7, so focus moves on to AM/PM.
+    await user.keyboard('{Home}17');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('01:07 AM');
+    });
+    expect(getSegment('meridiem')).toHaveFocus();
   });
 
   test('does not modify typed minute values that do not match minuteStep', async () => {

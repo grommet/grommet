@@ -350,8 +350,23 @@ export const useSectionedTimeField = ({
             // If second digit is valid for next section, apply it there
             if (digit >= nextMinValue && digit <= nextMaxValue) {
               setSectionValue(nextSection, digit);
-              // Now move to the section after that, but don't wrap past the
-              // last section during digit entry
+
+              // If the digit can still be followed by another one (e.g. "4"
+              // in minutes could become "45"), treat it as the first digit
+              // of the next section and wait for the second digit there.
+              if (digit * 10 <= nextMaxValue) {
+                editStateRef.current = {
+                  section: nextSection,
+                  digits: 1,
+                  previousValue: sections[sectionKey(nextSection)],
+                  firstDigit: digit,
+                };
+                return moveSection(1);
+              }
+
+              // Otherwise the next section is complete: move to the section
+              // after that, but don't wrap past the last section during
+              // digit entry
               const isNextSectionLast =
                 currentSectionIndex + 1 === sectionOrder.length - 1;
               return moveSection(isNextSectionLast ? 1 : 2);
