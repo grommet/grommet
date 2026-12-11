@@ -290,11 +290,11 @@ module.exports = function storySourceLoader(source, inputSourceMap) {
   const callback = this.async();
   const isDebug = process.env.STORYBOOK_DEBUG_SOURCE_LOADER === 'true';
 
-  // Skip TypeScript declaration files - they have no runtime code to inject
-  if (this.resourcePath.endsWith('.d.ts')) {
+  // Only story exports support Storybook parameters; shared helpers do not.
+  if (!/stories\.[jt]sx?$/.test(this.resourcePath)) {
     if (isDebug) {
       console.log(
-        `[storySourceLoader] Skipping declaration file: ${this.resourcePath}`,
+        `[storySourceLoader] Skipping non-story file: ${this.resourcePath}`,
       );
     }
     callback(null, source, inputSourceMap);

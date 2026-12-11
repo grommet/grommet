@@ -69,6 +69,19 @@ type BoxStateThemeType = Pick<
   'background' | 'border' | 'elevation' | 'pad' | 'round'
 >;
 
+type PageKindThemeType = {
+  alignSelf?: AlignContentType;
+  width?:
+    | string
+    | {
+        min: string;
+        max: string;
+      };
+  small?: BoxProps;
+  medium?: BoxProps;
+  large?: BoxProps;
+};
+
 /** Text presentation properties shared by themeable component text parts. */
 type TextThemeType = Pick<TextProps, 'color' | 'size' | 'weight'>;
 
@@ -1869,18 +1882,11 @@ export interface ThemeType {
     };
   };
   page?: {
-    [key: string]: {
-      alignSelf?: AlignContentType;
-      width?:
-        | string
-        | {
-            min: string;
-            max: string;
-          };
-      small?: BoxProps;
-      medium?: BoxProps;
-      large?: BoxProps;
-    };
+    container?: BoxPartThemeType;
+    wide?: PageKindThemeType;
+    narrow?: PageKindThemeType;
+    full?: PageKindThemeType;
+    [key: string]: PageKindThemeType | BoxPartThemeType | undefined;
   };
   pageHeader?: {
     actions?: BoxProps;
