@@ -1,0 +1,45 @@
+// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
+// SPDX-License-Identifier: Apache-2.0
+import React from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
+
+import { Box, Grommet, Heading, Page, PageContent, Paragraph } from 'grommet';
+
+import { hpePageSpacingTheme } from './HpePageSpacingTheme';
+
+const meta: Meta<typeof Page> = {
+  title: 'Internal HPE/Page/Page pad override',
+  component: Page,
+};
+
+export default meta;
+type Story = StoryObj<typeof Page>;
+
+export const PagePadOverride: Story = {
+  render: () => (
+    <Grommet theme={hpePageSpacingTheme}>
+      <Page background="background-back">
+        <PageContent
+          background={{ fill: 'horizontal', color: 'background-front' }}
+        >
+          <Heading level={2}>Default theme padding</Heading>
+          <Paragraph>
+            This Page uses the HPE theme&apos;s top and bottom padding.
+          </Paragraph>
+        </PageContent>
+      </Page>
+      <Page kind="full" pad="none" background="background-back">
+        <PageContent pad="none" background="background-front">
+          <Box
+            align="center"
+            background="light-2"
+            height="small"
+            justify="center"
+          >
+            <Heading level={2}>Map page with Page pad=&quot;none&quot;</Heading>
+          </Box>
+        </PageContent>
+      </Page>
+    </Grommet>
+  ),
+};
