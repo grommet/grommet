@@ -42,6 +42,6 @@ const Paragraph = forwardRef(
 );
 
 Paragraph.displayName = 'Paragraph';
-Paragraph.prototype = ParagraphPropTypes;
+Paragraph.propTypes = ParagraphPropTypes;
 
 export { Paragraph };
