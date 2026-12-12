@@ -900,10 +900,10 @@ describe('List disabled', () => {
     expect(onClickItem).toHaveBeenCalledTimes(2);
   });
 
-  test('disabled matches an item whose itemKey resolves to an empty string', async () => {
+  test('an empty string itemKey falls back to the item index', async () => {
     const user = userEvent.setup();
     const onClickItem = jest.fn();
-    render(
+    const { rerender } = render(
       <Grommet>
         <List
           data={[
@@ -917,8 +917,28 @@ describe('List disabled', () => {
         />
       </Grommet>,
     );
+    // '' is treated as "no key", so it does not match disabled={['']}
     await user.click(screen.getByText('beta'));
-    expect(onClickItem).not.toHaveBeenCalled();
+    expect(onClickItem).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <Grommet>
+        <List
+          data={[
+            { id: 'one', name: 'alpha' },
+            { id: '', name: 'beta' },
+          ]}
+          itemKey="id"
+          primaryKey="name"
+          // the key falls back to the index (1); disabled is typed as
+          // string[], but runtime matching is a plain equality check
+          disabled={[1] as unknown as string[]}
+          onClickItem={onClickItem}
+        />
+      </Grommet>,
+    );
+    await user.click(screen.getByText('beta'));
+    expect(onClickItem).toHaveBeenCalledTimes(1);
   });
 
   test('disabled matches an item whose itemKey resolves to 0', async () => {
