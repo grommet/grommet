@@ -151,6 +151,54 @@ describe('MaskedInput', () => {
     expect(onChange).toHaveReturnedWith('http');
   });
 
+  test('Backspace deletes the last editable character from a fixed suffix', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn((event) => event.target.value);
+    render(
+      <Grommet>
+        <MaskedInput
+          aria-label="Duration"
+          mask={[{ regexp: /^\d+$/ }, { fixed: ' min' }]}
+          value="345 min"
+          onChange={onChange}
+        />
+      </Grommet>,
+    );
+    const input = screen.getByRole<HTMLInputElement>('textbox', {
+      name: 'Duration',
+    });
+
+    await user.click(input);
+    await user.keyboard('{End}');
+    expect(input.selectionStart).toBe(3);
+
+    // Backspace also works when the caret moves before a select event.
+    input.setSelectionRange(input.value.length, input.value.length);
+    await user.keyboard('{Backspace}');
+    expect(onChange).toHaveReturnedWith('34 min');
+  });
+
+  test('End passes a fixed separator before an unfilled editable part', async () => {
+    const user = userEvent.setup();
+    render(
+      <Grommet>
+        <MaskedInput
+          aria-label="Duration"
+          mask={[{ regexp: /^\d+$/ }, { fixed: ' min ' }, { regexp: /^\d+$/ }]}
+          value="345 min "
+        />
+      </Grommet>,
+    );
+    const input = screen.getByRole<HTMLInputElement>('textbox', {
+      name: 'Duration',
+    });
+
+    await user.click(input);
+    await user.keyboard('{End}');
+
+    expect(input.selectionStart).toBe(input.value.length);
+  });
+
   test('option via mouse', async () => {
     const onChange = jest.fn((event) => event.target.value);
     const { getByTestId, container } = render(
