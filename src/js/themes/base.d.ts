@@ -81,14 +81,14 @@ export declare const generate: (
 /**
  * ExtendProps represents the props that will be provided to an ExtendType.
  */
-type ExtendProps<TProps> = TProps & { theme: ThemeType };
+export type ExtendProps<TProps> = TProps & { theme: ThemeType };
 
 /**
  * ExtendValue represents a valid `extend` value, which can be a CSS string or a
  * styled-components interpolation. In the theme an ExtendValue can be provided
  * directly to `extend` or it can be computed as the result of an ExtendFn.
  */
-type ExtendValue<TProps> = Exclude<
+export type ExtendValue<TProps> = Exclude<
   Interpolation<ExtendProps<TProps>>,
   (...args: any[]) => any
 >;
@@ -97,7 +97,7 @@ type ExtendValue<TProps> = Exclude<
  * ExtendFn represents a function passed to `extend`. These functions receive
  * props and produce an ExtendValue.
  */
-type ExtendFn<TProps> = {
+export type ExtendFn<TProps> = {
   bivarianceHack(props: ExtendProps<TProps>): ExtendValue<TProps>;
 }['bivarianceHack'];
 
@@ -110,7 +110,7 @@ type ExtendFn<TProps> = {
  * * An array of styled-components interpolations (usually returned by the styled-components `css` helper function)
  * * A function taking props and returning one of the above values
  */
-type ExtendType<TProps = Record<string, any>> =
+export type ExtendType<TProps = Record<string, any>> =
   | ExtendValue<TProps>
   | ExtendFn<TProps>;
 
