@@ -7,7 +7,7 @@ let PropType = {};
 if (process.env.NODE_ENV !== 'production') {
   PropType = {
     align: alignPropType,
-    layout: PropTypes.oneOfType(['column', 'grid']),
+    layout: PropTypes.oneOf(['column', 'grid']),
     nameProps: PropTypes.shape({
       align: alignPropType,
       width: widthPropType,
