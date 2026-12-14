@@ -8,7 +8,7 @@ export interface SelectMultipleProps extends BasicSelectProps {
   help?: string | React.ReactNode;
   limit?: number;
   value?: (string | number | object)[];
-  showDoneButton?: boolean;
+  showDoneButton?: boolean | 'header';
   showSelectedInline?: boolean;
   optionsPresentation?: 'drop' | 'inline';
   sortSelectedOnClose?: boolean;

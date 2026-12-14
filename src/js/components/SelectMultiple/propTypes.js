@@ -37,7 +37,10 @@ if (process.env.NODE_ENV !== 'production') {
       showMore: PropTypes.string,
       summarizedValue: PropTypes.string,
     }),
-    showDoneButton: PropTypes.bool,
+    showDoneButton: PropTypes.oneOfType([
+      PropTypes.bool,
+      PropTypes.oneOf(['header']),
+    ]),
     showSelectedInline: PropTypes.bool,
     optionsPresentation: PropTypes.oneOf(['drop', 'inline']),
     sortSelectedOnClose: PropTypes.bool,

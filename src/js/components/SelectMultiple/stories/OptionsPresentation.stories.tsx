@@ -57,6 +57,20 @@ const OptionsPresentationExample = () => {
             placeholder="Choose options"
           />
         </FormField>
+        <FormField
+          label="Option D - header Done"
+          name="dropDoneHeader"
+          help="Drop with Done beside Select All"
+        >
+          <SelectMultiple
+            name="dropDoneHeader"
+            options={longOptions}
+            dropHeight="medium"
+            showDoneButton="header"
+            messages={{ done: 'Done' }}
+            placeholder="Choose options"
+          />
+        </FormField>
         {/* <FormField
           label="Option B - Inline presentation"
           name="inline"

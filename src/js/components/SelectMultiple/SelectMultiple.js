@@ -471,6 +471,7 @@ const SelectMultiple = forwardRef(
         onDone={
           optionsPresentation === 'drop' && showDoneButton ? onDone : undefined
         }
+        doneButtonPosition={showDoneButton === 'header' ? 'header' : 'footer'}
         optionsId={optionsPresentation === 'inline' ? optionsId : undefined}
         focusOnMount={optionsPresentation === 'drop' || usingKeyboard}
       >

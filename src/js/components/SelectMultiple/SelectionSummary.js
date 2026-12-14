@@ -24,6 +24,7 @@ const SelectionSummary = ({
   limit,
   messages,
   onChange,
+  onDone,
   onMore,
   options,
   search,
@@ -129,6 +130,7 @@ const SelectionSummary = ({
       direction="row"
       justify="between"
       gap={theme.selectMultiple?.summary?.gap}
+      wrap={!!onDone}
       fill="horizontal"
       flex={showSelectedInline}
       align="center"
@@ -169,6 +171,14 @@ const SelectionSummary = ({
             ref={clearRef}
           />
         )}
+      {onDone && (
+        <Button
+          secondary
+          label={format({ id: 'selectMultiple.done', messages })}
+          onClick={onDone}
+          onFocus={() => setActiveIndex(-1)}
+        />
+      )}
     </Box>
   );
 };

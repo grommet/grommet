@@ -45,6 +45,7 @@ const SelectMultipleContainer = forwardRef(
       children = null,
       disabled: disabledProp,
       disabledKey,
+      doneButtonPosition,
       dropHeight,
       focusOnMount = true,
       emptySearchMessage = 'No matches found',
@@ -100,7 +101,7 @@ const SelectMultipleContainer = forwardRef(
 
     // for keyboard/screenreader, keep the active option in focus
     useEffect(() => {
-      if (activeIndex) activeRef.current?.focus();
+      if (activeIndex > 0) activeRef.current?.focus();
     }, [activeIndex]);
 
     // set initial focus
@@ -230,7 +231,12 @@ const SelectMultipleContainer = forwardRef(
 
     const onKeyDownOption = useCallback(
       (event) => {
-        if (!onSearch) {
+        if (
+          !onSearch &&
+          (!onDone ||
+            doneButtonPosition !== 'header' ||
+            optionsRef.current?.contains(event.target))
+        ) {
           const nextActiveIndex = options.findIndex((e) => {
             let label;
             if (typeof e === 'object') {
@@ -254,7 +260,7 @@ const SelectMultipleContainer = forwardRef(
           onKeyDown(event);
         }
       },
-      [onKeyDown, options, onSearch, labelKey],
+      [doneButtonPosition, onDone, onKeyDown, options, onSearch, labelKey],
     );
 
     const onActiveOption = useCallback(
@@ -359,6 +365,7 @@ const SelectMultipleContainer = forwardRef(
         limit={limit}
         messages={messages}
         onChange={onChange}
+        onDone={doneButtonPosition === 'header' ? onDone : undefined}
         onMore={onMore}
         options={options}
         search={search}
@@ -654,7 +661,7 @@ const SelectMultipleContainer = forwardRef(
               theme={theme}
             />
           )}
-          {onDone && (
+          {onDone && doneButtonPosition !== 'header' && (
             <Box flex={false} pad={theme.selectMultiple?.summary?.pad}>
               <Button
                 secondary

@@ -155,6 +155,104 @@ describe('SelectMultiple', () => {
     ).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('header Done stays beside Select All and closes with the keyboard', async () => {
+    const user = userEvent.setup();
+    const onClose = jest.fn();
+    render(
+      <Grommet>
+        <SelectMultiple
+          a11yTitle="Choices"
+          options={['one', 'Done option']}
+          showDoneButton="header"
+          messages={{ done: 'Done' }}
+          onClose={onClose}
+        />
+      </Grommet>,
+    );
+
+    const trigger = screen.getByRole('button', { name: /Choices/ });
+    await user.click(trigger);
+    await user.click(
+      await screen.findByRole('option', { name: /one not selected/ }),
+    );
+    const done = screen.getByRole('button', { name: 'Done' });
+    const clear = screen.getByRole('button', { name: /clear all/i });
+    expect(done.parentElement).toBe(clear.parentElement);
+    expect(screen.getByRole('listbox')).not.toContainElement(done);
+    await user.tab({ shift: true });
+    expect(done).toHaveFocus();
+    await user.keyboard('d');
+    expect(done).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await user.click(trigger);
+    expect(
+      await screen.findByRole('option', { name: /one selected/ }),
+    ).toHaveAttribute('aria-selected', 'true');
+  });
+
+  test('header Done is accessible and works without options', async () => {
+    const user = userEvent.setup();
+    const onClose = jest.fn();
+    render(
+      <Grommet>
+        <SelectMultiple
+          a11yTitle="Choices"
+          options={[]}
+          showDoneButton="header"
+          onClose={onClose}
+        />
+      </Grommet>,
+    );
+
+    const trigger = screen.getByRole('button', { name: /Choices/ });
+    await user.click(trigger);
+    const done = await screen.findByRole('button', {
+      name: 'Done with selections',
+    });
+    const results = await axe(document.body, {
+      rules: {
+        'nested-interactive': { enabled: false },
+        region: { enabled: false },
+      },
+    });
+    expect(results).toHaveNoViolations();
+    await user.click(done);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(trigger).toHaveFocus());
+    await user.click(trigger);
+    await user.tab();
+    expect(done).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Done with selections' }),
+    ).toHaveFocus();
+    await user.keyboard(' ');
+    expect(onClose).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(trigger).toHaveFocus());
+  });
+
+  test('header Done is not rendered for inline options', async () => {
+    const user = userEvent.setup();
+    render(
+      <Grommet>
+        <SelectMultiple
+          a11yTitle="Choices"
+          options={['one']}
+          optionsPresentation="inline"
+          showDoneButton="header"
+        />
+      </Grommet>,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Choices/ }));
+    expect(screen.getByRole('listbox')).toBeVisible();
+    expect(
+      screen.queryByRole('button', { name: 'Done with selections' }),
+    ).not.toBeInTheDocument();
+  });
+
   test('drop Done button supports a custom message', async () => {
     const user = userEvent.setup();
     render(
