@@ -120,6 +120,40 @@ const SelectionSummary = ({
     if (limit && !showSelectAll) setActiveIndex(0);
   };
 
+  const selectAllButton = (options.length &&
+    (!limit ||
+      !(!value || (value?.length === 0 && selectedValuesDisabled())))) > 0 &&
+    (!onMore || (onMore && value?.length !== 0)) && (
+      <Button
+        a11yTitle={
+          showSelectAll
+            ? format({
+                id: 'selectMultiple.selectAllA11y',
+                messages,
+                values: {
+                  total: options.length,
+                },
+              })
+            : format({
+                id: 'selectMultiple.clearAllA11y',
+                messages,
+                values: {
+                  selected: value?.length || 0,
+                },
+              })
+        }
+        label={format({
+          id: showSelectAll
+            ? 'selectMultiple.selectAll'
+            : 'selectMultiple.clearAll',
+          messages,
+        })}
+        onClick={(event) => summaryButtonClick(event)}
+        onFocus={() => setActiveIndex(-1)}
+        ref={clearRef}
+      />
+    );
+
   return (
     <Box
       pad={
@@ -137,47 +171,18 @@ const SelectionSummary = ({
       height={theme.selectMultiple?.summary?.height}
     >
       <Text size="small">{summaryText}</Text>
-      {(options.length &&
-        (!limit ||
-          !(!value || (value?.length === 0 && selectedValuesDisabled())))) >
-        0 &&
-        (!onMore || (onMore && value?.length !== 0)) && (
+      {onDone ? (
+        <Box direction="row" gap="xsmall" responsive={false} cssGap wrap>
+          {selectAllButton}
           <Button
-            a11yTitle={
-              showSelectAll
-                ? format({
-                    id: 'selectMultiple.selectAllA11y',
-                    messages,
-                    values: {
-                      total: options.length,
-                    },
-                  })
-                : format({
-                    id: 'selectMultiple.clearAllA11y',
-                    messages,
-                    values: {
-                      selected: value?.length || 0,
-                    },
-                  })
-            }
-            label={format({
-              id: showSelectAll
-                ? 'selectMultiple.selectAll'
-                : 'selectMultiple.clearAll',
-              messages,
-            })}
-            onClick={(event) => summaryButtonClick(event)}
+            secondary
+            label={format({ id: 'selectMultiple.done', messages })}
+            onClick={onDone}
             onFocus={() => setActiveIndex(-1)}
-            ref={clearRef}
           />
-        )}
-      {onDone && (
-        <Button
-          secondary
-          label={format({ id: 'selectMultiple.done', messages })}
-          onClick={onDone}
-          onFocus={() => setActiveIndex(-1)}
-        />
+        </Box>
+      ) : (
+        selectAllButton
       )}
     </Box>
   );
