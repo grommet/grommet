@@ -6,6 +6,7 @@ import {
   controlBorderStyle,
   disabledStyle,
   getInputPadBySide,
+  inputAppearanceStyle,
   inputStyle,
   parseMetricToNum,
   plainInputStyle,
@@ -30,14 +31,20 @@ const StyledTextInput = styled.input.withConfig(styledComponentsConfig)`
   ${inputStyle}
   ${(props) => (props.hasButton || props.readOnlyCopy) && 'flex: 1 1 auto;'}
   ${(props) => (props.hasButton || props.readOnlyCopy) && 'min-width: 0;'}
-  ${(props) => {
-    if (!(props.readOnlyCopy || props.hasButton)) return '';
-    return 'padding-right: 0px;';
-  }}
   // readOnly border is handled by StyledTextInputContainer
   ${(props) => (props.readOnly || props.hasButton) && `border: none;`}
   ${(props) => getPlainStyle(props.plain)}
   ${(props) => props.icon && !props.hasActionsGroup && inputPadForIcon}
+  ${(props) =>
+    // the static leading icon already pads its right side
+    props.hasLeadingIcon && props.hasActionsGroup && 'padding-left: 0px;'}
+  ${(props) =>
+    // avoid a second, native clear button on type="search" in WebKit/Blink
+    props.hasClear &&
+    `&::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }`}
   ${(props) =>
     props.disabled &&
     disabledStyle(
@@ -78,10 +85,17 @@ const StyledTextInputContainer = styled.div.withConfig(styledComponentsConfig)`
 
   ${(props) => props.readOnlyProp && !props.plain && readOnlyStyle(props.theme)}
 
-  ${(props) =>
-    props.theme.textInput &&
-    props.theme.textInput.container &&
-    props.theme.textInput.container.extend};
+  ${(props) => {
+    const appearance =
+      (props.readOnlyProp || props.hasButton) &&
+      inputAppearanceStyle(props, { wrapper: true, skipPadding: true });
+    const extend = props.theme.textInput?.container?.extend;
+    return appearance
+      ? css`
+          ${appearance}${extend}
+        `
+      : extend;
+  }};
 `;
 
 const StyledPlaceholder = styled.div.withConfig(styledComponentsConfig)`

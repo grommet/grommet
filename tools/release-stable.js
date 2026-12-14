@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import del from 'del';
 import fs from 'fs-extra';
-import git from 'simple-git';
+import { simpleGit as git } from 'simple-git';
 import path from 'path';
 
 const repoURL = `https://${process.env.GH_TOKEN}@github.com/grommet/grommet.git`;

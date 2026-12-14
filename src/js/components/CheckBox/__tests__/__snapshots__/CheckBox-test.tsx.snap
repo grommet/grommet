@@ -245,24 +245,24 @@ exports[`CheckBox controlled 1`] = `
 
 exports[`CheckBox controlled 2`] = `
 <div
-  class="StyledGrommet-sc-19lkkz7-0 eVypbb"
+  class="StyledGrommet-sc-19lkkz7-0 jnDzHa"
 >
   <label
-    class="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 dOWXkA"
+    class="StyledCheckBox__StyledCheckBoxContainer-sc-1dbk5ju-1 lekrWJ"
   >
     <div
-      class="StyledBox-sc-13pk1d4-0 krZJuA StyledCheckBox-sc-1dbk5ju-6 fXQYEo"
+      class="StyledBox-sc-13pk1d4-0 cEPQSR StyledCheckBox-sc-1dbk5ju-6 HBEGh"
     >
       <input
         checked=""
-        class="StyledCheckBox__StyledCheckBoxInput-sc-1dbk5ju-2 dEyzxY"
+        class="StyledCheckBox__StyledCheckBoxInput-sc-1dbk5ju-2 bBEqIN"
         type="checkbox"
       />
       <div
-        class="StyledBox-sc-13pk1d4-0 kAPuez StyledCheckBox__StyledCheckBoxBox-sc-1dbk5ju-3 glAFuy"
+        class="StyledBox-sc-13pk1d4-0 laJmMW StyledCheckBox__StyledCheckBoxBox-sc-1dbk5ju-3 fDKCQA"
       >
         <svg
-          class="StyledCheckBox__StyledCheckBoxIcon-sc-1dbk5ju-0 dpEGpq"
+          class="StyledCheckBox__StyledCheckBoxIcon-sc-1dbk5ju-0 eSgANX"
           preserveAspectRatio="xMidYMid meet"
           viewBox="0 0 24 24"
         >

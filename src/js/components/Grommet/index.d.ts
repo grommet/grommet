@@ -229,8 +229,11 @@ export interface GrommetProps {
         skipTo?: string;
       };
       stepper?: {
+        completed?: string;
+        error?: string;
         progress?: string;
         step?: string;
+        subStep?: string;
       };
       tabs?: {
         nextTab?: string;
@@ -253,6 +256,7 @@ export interface GrommetProps {
         sectionSeconds?: string;
       };
       textInput?: {
+        clear?: string;
         enterSelect?: string;
         hidePassword?: string;
         showPassword?: string;

@@ -36,6 +36,9 @@ const getDisplayInput = () =>
     'input[aria-hidden="true"]:not([type="hidden"])',
   ) as HTMLInputElement;
 
+const getInputContainer = () =>
+  screen.getByRole('group').parentElement?.parentElement as HTMLElement;
+
 describe('TimeInput', () => {
   beforeEach(() => {
     createPortal();
@@ -51,6 +54,111 @@ describe('TimeInput', () => {
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  test('applies global input appearance to the visible field container', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet
+        theme={{
+          global: {
+            input: {
+              background: '#eeeeee',
+              hover: { background: '#dddddd' },
+            },
+          },
+        }}
+      >
+        <TimeInput format="24" />
+      </Grommet>,
+    );
+
+    const container = getInputContainer();
+    expect(container).toHaveStyleRule('background-color', '#eeeeee');
+
+    await user.hover(container);
+    expect(container).toHaveStyleRule('background-color', '#dddddd', {
+      modifier: ':hover',
+    });
+  });
+
+  test.each([
+    '60px',
+    { height: '60px', min: '50px', max: '70px' },
+    { min: '50px', max: '70px' },
+  ])(
+    'explicit container height wins over shared input height (%j)',
+    (height) => {
+      const theme: ThemeType = {
+        global: {
+          input: { height: { height: '40px', min: '30px', max: '45px' } },
+        },
+        timeInput: { container: { height } },
+      };
+      render(
+        <Grommet theme={theme}>
+          <TimeInput format="24" />
+        </Grommet>,
+      );
+
+      const container = getInputContainer();
+      expect(container).not.toHaveStyleRule('height', '40px');
+      expect(container).not.toHaveStyleRule('min-height', '30px');
+      expect(container).not.toHaveStyleRule('max-height', '45px');
+      if (typeof height === 'string') {
+        expect(container).toHaveStyleRule('height', '60px');
+      } else {
+        expect(container).toHaveStyleRule('min-height', '50px');
+        expect(container).toHaveStyleRule('max-height', '70px');
+        if (height.height !== undefined)
+          expect(container).toHaveStyleRule('height', '60px');
+      }
+    },
+  );
+
+  test('shared input height remains the fallback without a container height', () => {
+    render(
+      <Grommet
+        theme={{
+          global: {
+            input: { height: { height: '40px', min: '30px', max: '45px' } },
+          },
+        }}
+      >
+        <TimeInput format="24" />
+      </Grommet>,
+    );
+
+    const container = getInputContainer();
+    expect(container).toHaveStyleRule('height', '40px');
+    expect(container).toHaveStyleRule('min-height', '30px');
+    expect(container).toHaveStyleRule('max-height', '45px');
+  });
+
+  test('FormField plain suppresses global input appearance on the child field', () => {
+    render(
+      <Grommet
+        theme={{
+          global: {
+            input: {
+              background: '#eeeeee',
+              hover: { background: '#dddddd' },
+            },
+          },
+        }}
+      >
+        <FormField label="Time">
+          <TimeInput format="24" />
+        </FormField>
+      </Grommet>,
+    );
+
+    const container = getInputContainer();
+    expect(container).not.toHaveStyleRule('background-color', '#eeeeee');
+    expect(container).not.toHaveStyleRule('background-color', '#dddddd', {
+      modifier: ':hover',
+    });
   });
 
   test('works correctly nested inside a modal Layer', async () => {
@@ -140,7 +248,7 @@ describe('TimeInput', () => {
       },
     };
 
-    render(
+    const { asFragment } = render(
       <Grommet theme={customTheme}>
         <TimeInput />
       </Grommet>,
@@ -151,6 +259,7 @@ describe('TimeInput', () => {
     const customIcon = within(dropButton).getByText('Custom primary icon');
     expect(customIcon).toHaveAttribute('aria-hidden', 'false');
     expect(customIcon).toHaveAttribute('data-caller-prop', 'preserved');
+    expect(asFragment()).toMatchSnapshot();
   });
 
   test('accepts icon elements and components through dropButton.icon', () => {
@@ -194,7 +303,7 @@ describe('TimeInput', () => {
   });
 
   test('accepts defaultValue without seconds (HH:mm)', () => {
-    render(
+    const { asFragment } = render(
       <Grommet>
         <TimeInput format="24" defaultValue="12:24" />
       </Grommet>,
@@ -203,6 +312,7 @@ describe('TimeInput', () => {
     // showSeconds defaults to false, so only hour/minute are displayed;
     // a real value here (not the "hh:mm" placeholder) confirms it parsed
     expect(getDisplayInput()).toHaveValue('12:24');
+    expect(asFragment()).toMatchSnapshot();
   });
 
   test('omits aria-valuenow on empty segments, sets it once filled', async () => {
@@ -782,7 +892,7 @@ describe('TimeInput', () => {
   });
 
   test('associates the FormField label once with the segment group via aria-labelledby', () => {
-    render(
+    const { asFragment } = render(
       <Grommet>
         <Form>
           <FormField
@@ -817,6 +927,7 @@ describe('TimeInput', () => {
     // the FormField label takes precedence, so no fallback aria-label
     // should be set on the group
     expect(group).not.toHaveAttribute('aria-label');
+    expect(asFragment()).toMatchSnapshot();
   });
 
   test('links FormField error text to every segment via aria-describedby/aria-invalid', () => {
@@ -1959,6 +2070,110 @@ describe('TimeInput', () => {
     });
   });
 
+  test('stays on the last section when an invalid hour overflows into it', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="24" defaultValue="07:30" />
+      </Grommet>,
+    );
+
+    const input = getSegment('hours');
+    await user.click(input);
+    // "25" is invalid for HH, so HH=02 and the 5 overflows into MM.
+    // MM is the last section, so focus should stay there instead of
+    // wrapping back to HH.
+    await user.keyboard('{Home}25');
+
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:05');
+    });
+
+    // The 5 is the first digit of MM, so the next digit completes MM
+    await user.keyboard('3');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:53');
+    });
+
+    // Typing more digits should still edit MM, not HH
+    await user.keyboard('42');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:42');
+    });
+    expect(getSegment('minutes')).toHaveFocus();
+  });
+
+  test('treats an overflowed digit as the first digit of the next section', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="24" defaultValue="07:30" />
+      </Grommet>,
+    );
+
+    await user.click(getSegment('hours'));
+    // "24" is invalid for HH, so HH=02 and the 4 overflows into MM as its
+    // first digit. The next digit completes MM instead of replacing it.
+    await user.keyboard('{Home}24');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:04');
+    });
+    expect(getSegment('minutes')).toHaveFocus();
+
+    await user.keyboard('5');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('02:45');
+    });
+    expect(getSegment('minutes')).toHaveFocus();
+  });
+
+  test('keeps focus on minutes when an invalid 12-hour value overflows into them', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="12" defaultValue="09:30" />
+      </Grommet>,
+    );
+
+    await user.click(getSegment('hours'));
+    // "15" is invalid for a 12-hour HH, so HH=01 and the 5 overflows into
+    // MM as its first digit. Focus stays on MM to allow its second digit.
+    await user.keyboard('{Home}15');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('01:05 AM');
+    });
+    expect(getSegment('minutes')).toHaveFocus();
+
+    // The second digit completes MM, then focus moves on to AM/PM
+    await user.keyboard('3');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('01:53 AM');
+    });
+    expect(getSegment('meridiem')).toHaveFocus();
+  });
+
+  test('moves past minutes when an overflowed digit completes them', async () => {
+    const user = userEvent.setup();
+
+    render(
+      <Grommet>
+        <TimeInput format="12" defaultValue="09:30" />
+      </Grommet>,
+    );
+
+    await user.click(getSegment('hours'));
+    // "17" is invalid for a 12-hour HH, so HH=01 and MM=07. No two-digit
+    // minute can start with 7, so focus moves on to AM/PM.
+    await user.keyboard('{Home}17');
+    await waitFor(() => {
+      expect(getDisplayInput()).toHaveValue('01:07 AM');
+    });
+    expect(getSegment('meridiem')).toHaveFocus();
+  });
+
   test('does not modify typed minute values that do not match minuteStep', async () => {
     const user = userEvent.setup();
 
@@ -2694,6 +2909,56 @@ describe('TimeInput', () => {
     expect(hourSegment).not.toHaveStyleRule('padding-bottom', '3px');
   });
 
+  test('applies canonical and hover input padding to the visible display', async () => {
+    const user = userEvent.setup();
+    const theme: ThemeType = {
+      global: {
+        input: {
+          pad: { horizontal: '5px', vertical: '7px' },
+          hover: { pad: { horizontal: '9px', vertical: '11px' } },
+        },
+      },
+    };
+
+    render(
+      <Grommet theme={theme}>
+        <TimeInput format="24" />
+      </Grommet>,
+    );
+
+    const display = screen.getByRole('group');
+    const container = getInputContainer();
+    expect(getComputedStyle(display).paddingLeft).toBe('5px');
+    expect(getComputedStyle(display).paddingTop).toBe('7px');
+
+    await user.hover(display);
+    expect(container).toHaveStyleRule('padding-left', '9px', {
+      modifier: ':hover [role="group"]',
+    });
+    expect(container).toHaveStyleRule('padding-top', '11px', {
+      modifier: ':hover [role="group"]',
+    });
+  });
+
+  test('timeInput.value.pad overrides global input padding on the display', () => {
+    render(
+      <Grommet
+        theme={{
+          global: { input: { pad: { horizontal: '5px', vertical: '7px' } } },
+          timeInput: {
+            value: { pad: { horizontal: '2px', vertical: '3px' } },
+          },
+        }}
+      >
+        <TimeInput format="24" />
+      </Grommet>,
+    );
+
+    const display = screen.getByRole('group');
+    expect(getComputedStyle(display).paddingLeft).toBe('2px');
+    expect(getComputedStyle(display).paddingTop).toBe('3px');
+  });
+
   test('updates displayed value when picking a new hour from the popup after a single-digit keystroke', async () => {
     const user = userEvent.setup();
 
@@ -3076,7 +3341,7 @@ describe('TimeInput', () => {
 });
 
 test('renders inline as bare popup content, no button or dialog role', () => {
-  render(
+  const { asFragment } = render(
     <Grommet>
       <TimeInput format="24" inline />
     </Grommet>,
@@ -3086,6 +3351,7 @@ test('renders inline as bare popup content, no button or dialog role', () => {
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(screen.getByRole('listbox', { name: 'hour' })).toBeTruthy();
   expect(screen.getByRole('listbox', { name: 'minute' })).toBeTruthy();
+  expect(asFragment()).toMatchSnapshot();
 });
 
 test('does not automatically move focus when rendered inline', async () => {
