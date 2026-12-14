@@ -61,12 +61,10 @@ export const DefaultPageSpacing: Story = {
   render: () => (
     <Grommet theme={hpePageSpacingTheme}>
       <Page background="background-back">
-        <PageContent>
-          <PageHeader
-            title="Page header"
-            subtitle="The Page theme spaces page regions."
-          />
-        </PageContent>
+        <PageHeader
+          title="Page header"
+          subtitle="The Page theme spaces page regions."
+        />
         <PageContent
           background={{ fill: 'horizontal', color: 'background-front' }}
         >
