@@ -147,6 +147,7 @@
   "input": {
     "readOnlyCopy": {
       "prompt": "Copy to clipboard",
+      "promptWithValue": "Copy to clipboard {value}",
       "validation": "Copied"
     }
   },
@@ -214,8 +215,11 @@
     "skipTo": "Skip To:"
   },
   "stepper": {
+    "completed": "{step}, completed",
+    "error": "{step}, error",
     "progress": "Progress",
-    "step": "Step {step} of {total}: {title}"
+    "step": "Step {step} of {total}. {title}",
+    "subStep": "Step {step} of {total}. {parent}: {title}"
   },
   "tabs": {
     "nextTab": "Next Tab",
@@ -229,6 +233,7 @@
     }
   },
   "textInput": {
+    "clear": "Clear",
     "enterSelect": "(Press Enter to Select)",
     "hidePassword": "Hide password",
     "showPassword": "Show password",
@@ -240,6 +245,7 @@
     "inputLabel": "Time input",
     "chooseTime": "Choose time",
     "currentValue": "Current time {hour}:{minute}:{second}{period}",
+    "currentValueWithoutSeconds": "Current time {hour}:{minute}{period}",
     "activeSection": "{section} selected",
     "activeSectionValue": "{value} {section}",
     "activePeriodValue": "{period} period",

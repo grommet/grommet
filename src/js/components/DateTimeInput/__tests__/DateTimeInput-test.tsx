@@ -15,6 +15,7 @@ import 'jest-axe/extend-expect';
 import '@testing-library/jest-dom';
 
 import { createPortal } from '../../../utils/portal';
+import { ThemeType } from '../../../themes';
 import { Button } from '../../Button';
 import { Form } from '../../Form';
 import { FormField } from '../../FormField';
@@ -30,6 +31,9 @@ const getDropFromTrigger = (trigger: HTMLElement) => {
 
   return drop as HTMLElement;
 };
+
+const getInputContainer = () =>
+  screen.getByRole('group').parentElement?.parentElement as HTMLElement;
 
 describe('DateTimeInput', () => {
   beforeEach(() => {
@@ -49,6 +53,88 @@ describe('DateTimeInput', () => {
 
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  test('applies global input appearance to the visible field container', async () => {
+    const user = userEvent.setup();
+    const theme: ThemeType = {
+      global: {
+        input: {
+          background: '#eeeeee',
+          hover: { background: '#dddddd' },
+        },
+      },
+    };
+
+    render(
+      <Grommet theme={theme}>
+        <DateTimeInput format="12" />
+      </Grommet>,
+    );
+
+    const container = getInputContainer();
+    expect(container).toHaveStyleRule('background-color', '#eeeeee');
+
+    await user.hover(container);
+    expect(container).toHaveStyleRule('background-color', '#dddddd', {
+      modifier: ':hover',
+    });
+  });
+
+  test('FormField plain suppresses global input appearance on the child field', () => {
+    render(
+      <Grommet
+        theme={{
+          global: {
+            input: {
+              background: '#eeeeee',
+              hover: { background: '#dddddd' },
+            },
+          },
+        }}
+      >
+        <FormField label="Date and time">
+          <DateTimeInput format="12" />
+        </FormField>
+      </Grommet>,
+    );
+
+    const container = getInputContainer();
+    expect(container).not.toHaveStyleRule('background-color', '#eeeeee');
+    expect(container).not.toHaveStyleRule('background-color', '#dddddd', {
+      modifier: ':hover',
+    });
+  });
+
+  test('applies canonical and hover input padding to the visible display', async () => {
+    const user = userEvent.setup();
+    const theme: ThemeType = {
+      global: {
+        input: {
+          pad: { horizontal: '5px', vertical: '7px' },
+          hover: { pad: { horizontal: '9px', vertical: '11px' } },
+        },
+      },
+    };
+
+    render(
+      <Grommet theme={theme}>
+        <DateTimeInput format="12" />
+      </Grommet>,
+    );
+
+    const display = screen.getByRole('group');
+    const container = getInputContainer();
+    expect(getComputedStyle(display).paddingLeft).toBe('5px');
+    expect(getComputedStyle(display).paddingTop).toBe('7px');
+
+    await user.hover(display);
+    expect(container).toHaveStyleRule('padding-left', '9px', {
+      modifier: ':hover [role="group"]',
+    });
+    expect(container).toHaveStyleRule('padding-top', '11px', {
+      modifier: ':hover [role="group"]',
+    });
   });
 
   test('does not emit onChange for partial section entry', async () => {
@@ -141,9 +227,29 @@ describe('DateTimeInput', () => {
     ).not.toBeInTheDocument();
   });
 
-  test('inline mode renders icon trigger and opens date-time drop', async () => {
+  test('moves focus to the calendar when opening with Space from a date segment', async () => {
     const user = userEvent.setup();
 
+    render(
+      <Grommet>
+        <DateTimeInput
+          id="dt-calendar-initial-focus"
+          locale="en-US"
+          value="2026-07-22T18:30:00.000Z"
+        />
+      </Grommet>,
+    );
+
+    await user.click(screen.getByRole('spinbutton', { name: 'month' }));
+    await user.keyboard(' ');
+
+    const calendar = screen.getByRole('grid');
+    await waitFor(() =>
+      expect(calendar.contains(document.activeElement)).toBe(true),
+    );
+  });
+
+  test('inline mode renders picker content directly without a trigger', () => {
     render(
       <Grommet>
         <DateTimeInput
@@ -156,21 +262,53 @@ describe('DateTimeInput', () => {
       </Grommet>,
     );
 
+    // No trigger button — picker is always visible
     expect(
-      screen.queryByRole('spinbutton', { name: 'day' }),
+      screen.queryByRole('button', { name: /date and time/i }),
     ).not.toBeInTheDocument();
 
-    const trigger = screen.getByRole('button', {
-      name: /date and time/i,
-    });
-    await user.click(trigger);
+    // Calendar and time columns are immediately in the document
+    expect(screen.getByRole('listbox', { name: 'hour' })).toBeInTheDocument();
+    expect(screen.getByRole('listbox', { name: 'minute' })).toBeInTheDocument();
+    expect(screen.getByRole('listbox', { name: 'second' })).toBeInTheDocument();
+  });
 
-    const drop = getDropFromTrigger(trigger);
+  test('inline time columns fill the calendar-height picker and scroll overflow', () => {
+    render(
+      <Grommet>
+        <DateTimeInput
+          id="dt-inline-height"
+          inline
+          format="12"
+          showSeconds
+          value="2026-07-22T18:30:00.000Z"
+        />
+      </Grommet>,
+    );
 
-    const scoped = within(drop);
-    expect(scoped.getByRole('listbox', { name: 'hour' })).toBeInTheDocument();
-    expect(scoped.getByRole('listbox', { name: 'minute' })).toBeInTheDocument();
-    expect(scoped.getByRole('listbox', { name: 'second' })).toBeInTheDocument();
+    const hourList = screen.getByRole('listbox', { name: 'hour' });
+    const minuteList = screen.getByRole('listbox', { name: 'minute' });
+    const timeCell = hourList.parentElement?.parentElement;
+    const pickerContent = screen.getByRole('group');
+
+    expect(pickerContent).toHaveStyleRule('display', 'grid');
+    expect(pickerContent).not.toHaveStyleRule('height', expect.any(String));
+    expect(timeCell).toHaveStyleRule('height', '0');
+    expect(timeCell).toHaveStyleRule('min-height', 'max(100%,96px)');
+    expect(hourList).toHaveStyleRule('height', '100%');
+    expect(minuteList).toHaveStyleRule('height', '100%');
+    expect(hourList).toHaveStyleRule('overflow', 'auto');
+    expect(minuteList).toHaveStyleRule('overflow', 'auto');
+  });
+
+  test('theme dateTimeInput.drop.height fixes the picker height', () => {
+    render(
+      <Grommet theme={{ dateTimeInput: { drop: { height: '300px' } } }}>
+        <DateTimeInput inline format="24" value="2026-07-22T18:30:00.000Z" />
+      </Grommet>,
+    );
+
+    expect(screen.getByRole('group')).toHaveStyleRule('height', '300px');
   });
 
   test('selecting a calendar day does not move focus into the hour listbox', async () => {
@@ -323,7 +461,7 @@ describe('DateTimeInput', () => {
     ).toHaveTextContent('AM');
   });
 
-  test('initializes empty drop hour at zero with ArrowUp', async () => {
+  test('initializes empty drop hour at zero with ArrowUp after Tab', async () => {
     const user = userEvent.setup();
 
     render(
@@ -337,6 +475,7 @@ describe('DateTimeInput', () => {
 
     const drop = getDropFromTrigger(trigger);
     const hourList = within(drop).getByRole('listbox', { name: 'hour' });
+    await user.keyboard('{Tab}');
     await waitFor(() =>
       expect(
         within(hourList).getByRole('option', { name: '00 hours' }),
@@ -506,25 +645,32 @@ describe('DateTimeInput', () => {
     expect(scoped.getByRole('listbox', { name: 'second' })).toBeInTheDocument();
   });
 
-  test('inline readOnly mode keeps icon visible and does not open drop', async () => {
+  test('inline readOnly mode renders picker but disables selection', async () => {
     const user = userEvent.setup();
+    const onChange = jest.fn();
 
     render(
       <Grommet>
-        <DateTimeInput id="dt-inline-readonly" inline readOnly />
+        <DateTimeInput
+          id="dt-inline-readonly"
+          inline
+          readOnly
+          value="2026-07-22T18:30:00.000Z"
+          onChange={onChange}
+        />
       </Grommet>,
     );
 
-    const trigger = screen.getByRole('button', {
-      name: /date and time/i,
-    });
-    expect(trigger).toBeDisabled();
+    // Picker is always shown — no trigger button
+    expect(screen.getByRole('listbox', { name: 'hour' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /date and time/i }),
+    ).not.toBeInTheDocument();
 
-    await user.click(trigger);
-
-    expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    const controlsId = trigger.getAttribute('aria-controls');
-    expect(document.getElementById(controlsId as string)).toBeFalsy();
+    // Clicking a calendar day does not fire onChange in readOnly mode
+    const dayButton = screen.getByRole('button', { name: /Jul 25 2026/i });
+    await user.click(dayButton);
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   test('increments minutes by minuteStep on keyboard arrow', async () => {
@@ -724,9 +870,7 @@ describe('DateTimeInput', () => {
     ).not.toBeInTheDocument();
   });
 
-  test('inline popup supports Tab/Arrow navigation without dialog semantics', async () => {
-    const user = userEvent.setup();
-
+  test('inline picker supports Arrow navigation without dialog semantics', () => {
     render(
       <Grommet>
         <DateTimeInput
@@ -735,23 +879,14 @@ describe('DateTimeInput', () => {
           format="12"
           value="2026-07-22T18:30:00.000Z"
         />
-        <Button type="button" label="After inline picker" />
       </Grommet>,
     );
 
-    const trigger = screen.getByRole('button', {
-      name: /date and time/i,
-    });
-    await user.click(trigger);
+    // No dialog, no trigger — listboxes are directly accessible
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    const drop = getDropFromTrigger(trigger);
-    const scoped = within(drop);
-    expect(
-      scoped.queryByRole('dialog', { name: /date and time/i }),
-    ).not.toBeInTheDocument();
-
-    const hourList = scoped.getByRole('listbox', { name: 'hour' });
-    const minuteList = scoped.getByRole('listbox', { name: 'minute' });
+    const hourList = screen.getByRole('listbox', { name: 'hour' });
+    const minuteList = screen.getByRole('listbox', { name: 'minute' });
     const popupContent = hourList.parentElement as HTMLElement;
 
     const selectedHourOption = within(hourList)
@@ -759,20 +894,13 @@ describe('DateTimeInput', () => {
       .find((option) => option.getAttribute('aria-selected') === 'true');
     expect(selectedHourOption).toBeTruthy();
 
-    fireEvent.keyDown(popupContent, { key: 'Tab' });
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.keyDown(popupContent, { key: 'ArrowRight' });
+    fireEvent.keyDown(popupContent, { key: 'ArrowDown' });
 
     const selectedMinuteOption = within(minuteList)
       .getAllByRole('option')
       .find((option) => option.getAttribute('aria-selected') === 'true');
     expect(selectedMinuteOption).toBeTruthy();
-
-    fireEvent.keyDown(popupContent, { key: 'ArrowRight' });
-    fireEvent.keyDown(popupContent, { key: 'ArrowDown' });
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
-
-    fireEvent.keyDown(popupContent, { key: 'Enter' });
-    expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });
 
   test('non-inline drop applies hour option ArrowDown from popup option target', async () => {
@@ -1118,5 +1246,218 @@ describe('DateTimeInput', () => {
     // StyledDay is the first child div — it carries the background-color rule.
     const dayCircle = selectedDayButton.querySelector('div');
     expect(dayCircle).toHaveStyleRule('background-color', '#ABCDEF');
+  });
+
+  describe('calendarProps', () => {
+    const openDrop = async (ui: React.ReactElement) => {
+      const user = userEvent.setup();
+      render(<Grommet>{ui}</Grommet>);
+      const trigger = screen.getByRole('button', { name: /date and time/i });
+      await user.click(trigger);
+      return { user, drop: getDropFromTrigger(trigger) };
+    };
+
+    test('firstDayOfWeek starts the calendar grid on Monday', async () => {
+      const { drop } = await openDrop(
+        <DateTimeInput
+          format="24"
+          value="2026-07-22T18:30:00.000Z"
+          calendarProps={{ firstDayOfWeek: 1 }}
+        />,
+      );
+
+      const firstDay = within(within(drop).getByRole('grid')).getAllByRole(
+        'button',
+      )[0];
+      expect(firstDay).toHaveAccessibleName(/^Mon /);
+    });
+
+    test('daysOfWeek renders the weekday header row', async () => {
+      const { drop } = await openDrop(
+        <DateTimeInput
+          format="24"
+          value="2026-07-22T18:30:00.000Z"
+          calendarProps={{ daysOfWeek: true, locale: 'en-US' }}
+        />,
+      );
+
+      expect(within(drop).getAllByRole('row')[0]).toHaveTextContent('SMTWTFS');
+    });
+
+    test('calendar uses the DateTimeInput locale', async () => {
+      const { drop } = await openDrop(
+        <DateTimeInput
+          locale="de-DE"
+          value="2026-07-22T18:30:00.000Z"
+          calendarProps={{ daysOfWeek: true }}
+        />,
+      );
+
+      expect(within(drop).getAllByRole('row')[0]).toHaveTextContent('SMDMDFS');
+    });
+
+    test('calendarProps.locale overrides the DateTimeInput locale', async () => {
+      const { drop } = await openDrop(
+        <DateTimeInput
+          locale="de-DE"
+          value="2026-07-22T18:30:00.000Z"
+          calendarProps={{ daysOfWeek: true, locale: 'en-US' }}
+        />,
+      );
+
+      expect(within(drop).getAllByRole('row')[0]).toHaveTextContent('SMTWTFS');
+    });
+
+    test('an empty locale falls back to the calendar default', () => {
+      render(
+        <Grommet>
+          <DateTimeInput
+            inline
+            locale=""
+            format="24"
+            value="2026-07-22T18:30:00.000Z"
+          />
+        </Grommet>,
+      );
+
+      expect(
+        screen.getByRole('button', { name: /Jul 22 2026/ }),
+      ).toBeInTheDocument();
+    });
+
+    test('bounds disables days outside the range and allows days inside', async () => {
+      const onChange = jest.fn();
+      const { user, drop } = await openDrop(
+        <DateTimeInput
+          format="24"
+          onChange={onChange}
+          calendarProps={{
+            bounds: ['2030-03-10', '2030-03-20'],
+            reference: '2030-03-15',
+          }}
+        />,
+      );
+
+      const outside = within(drop).getByRole('button', { name: /Mar 05 2030/ });
+      expect(outside).toHaveAttribute('aria-disabled', 'true');
+      await user.click(outside);
+      expect(onChange).not.toHaveBeenCalled();
+
+      await user.click(
+        within(drop).getByRole('button', { name: /Mar 12 2030/ }),
+      );
+      expect(onChange).toHaveBeenCalledWith({
+        value: new Date(2030, 2, 12, 0, 0, 0).toISOString(),
+      });
+    });
+
+    test('reference opens an empty calendar on the reference month', async () => {
+      const { drop } = await openDrop(
+        <DateTimeInput
+          format="24"
+          calendarProps={{ reference: '2030-03-15' }}
+        />,
+      );
+
+      expect(
+        within(drop).getByRole('button', { name: /Mar 15 2030/ }),
+      ).toBeInTheDocument();
+    });
+
+    test('days use the theme calendar daySize', async () => {
+      const user = userEvent.setup();
+      render(
+        <Grommet theme={{ calendar: { medium: { daySize: '40px' } } }}>
+          <DateTimeInput format="24" value="2026-07-22T18:30:00.000Z" />
+        </Grommet>,
+      );
+      const trigger = screen.getByRole('button', { name: /date and time/i });
+      await user.click(trigger);
+
+      const day = within(getDropFromTrigger(trigger))
+        .getByRole('button', { name: /Jul 22 2026/ })
+        .querySelector('div');
+      expect(day).toHaveStyleRule('width', '40px');
+      expect(day).toHaveStyleRule('height', '40px');
+    });
+
+    test('size picks the theme daySize for that calendar size', async () => {
+      const user = userEvent.setup();
+      render(
+        <Grommet theme={{ calendar: { small: { daySize: '30px' } } }}>
+          <DateTimeInput
+            format="24"
+            value="2026-07-22T18:30:00.000Z"
+            calendarProps={{ size: 'small' }}
+          />
+        </Grommet>,
+      );
+      const trigger = screen.getByRole('button', { name: /date and time/i });
+      await user.click(trigger);
+
+      const day = within(getDropFromTrigger(trigger))
+        .getByRole('button', { name: /Jul 22 2026/ })
+        .querySelector('div');
+      expect(day).toHaveStyleRule('width', '30px');
+    });
+  });
+
+  describe('dropProps', () => {
+    beforeEach(() => {
+      jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
+        top: 100,
+        bottom: 140,
+        left: 10,
+        right: 310,
+        width: 300,
+        height: 40,
+        x: 10,
+        y: 100,
+        toJSON: () => {},
+      });
+    });
+
+    const openDrop = async (ui: React.ReactElement) => {
+      const user = userEvent.setup();
+      render(<Grommet>{ui}</Grommet>);
+      const trigger = screen.getByRole('button', { name: /date and time/i });
+      await user.click(trigger);
+      return getDropFromTrigger(trigger);
+    };
+
+    test('defaults to stretching below the input', async () => {
+      const drop = await openDrop(<DateTimeInput format="24" />);
+
+      expect(drop.style.width).toBe('300.1px');
+      expect(drop.style.top).toBe('140px');
+    });
+
+    test('stretch: false does not stretch the drop to the input width', async () => {
+      const drop = await openDrop(
+        <DateTimeInput format="24" dropProps={{ stretch: false }} />,
+      );
+
+      expect(drop.style.width).toBe('');
+    });
+
+    test('align positions the drop', async () => {
+      const drop = await openDrop(
+        <DateTimeInput
+          format="24"
+          dropProps={{ align: { bottom: 'top', left: 'left' } }}
+        />,
+      );
+
+      expect(drop.style.top).toBe('');
+      expect(drop.style.bottom).toBe(`${window.innerHeight - 100}px`);
+    });
+
+    test('id is used for the drop and the trigger aria-controls', async () => {
+      const drop = await openDrop(
+        <DateTimeInput format="24" dropProps={{ id: 'custom-picker' }} />,
+      );
+
+      expect(drop).toHaveAttribute('id', 'custom-picker');
+    });
   });
 });

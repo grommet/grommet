@@ -7,11 +7,12 @@
  * Generate Grommet release notes from merged PRs between two Git tags.
  *
  * Usage:
+ *   yarn generate-release-notes
+ *     # latest tag → master, inserts a `# X.X.X` entry in CHANGELOG.md
  *   yarn generate-release-notes -- --from v2.55.0 --to v2.56.0
- *   yarn generate-release-notes -- --from v2.55.0
- *     # to defaults to HEAD
+ *   yarn generate-release-notes -- --version v2.57.0
  *   yarn generate-release-notes -- --output RELEASE_NOTES.md
- *     # auto-detects --from
+ *     # writes the file instead of touching the changelog
  *   yarn generate-release-announcement -- --from v2.55.0 --to v2.56.0
  *
  * Options:
@@ -21,7 +22,14 @@
  *                     master.
  *   --format <type>   Output type: release-notes | announcement. Defaults
  *                     by script name.
- *   --output <file>   Write markdown to file instead of stdout.
+ *   --output <file>   Write markdown to file instead of stdout. Disables the
+ *                     default changelog update.
+ *   --changelog [file] Insert the generated notes at the top of the
+ *                     changelog (defaults to CHANGELOG.md).
+ *   --no-changelog    Leave the changelog untouched.
+ *   --version <ver>   Heading used for the changelog entry. Defaults to the
+ *                     --to tag when it looks like a version, otherwise a
+ *                     `X.X.X` placeholder.
  *   --token <token>   GitHub token (falls back to GH_TOKEN env var).
  *
  * Required GitHub token scopes: public_repo (or repo for private repos).
@@ -35,6 +43,11 @@ import {
   writeFileSync,
 } from 'fs';
 import { join } from 'path';
+import {
+  formatReleaseSentence,
+  getSkipReason,
+  isTypeScriptChange,
+} from './release-notes-utils';
 
 const OWNER = 'grommet';
 const REPO = 'grommet';
@@ -42,6 +55,11 @@ const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
 const GH_PR_URL = `https://github.com/${OWNER}/${REPO}/pull`;
 const GH_RELEASE_URL = `https://github.com/${OWNER}/${REPO}/releases/tag`;
 const GH_COMPARE_URL = `https://github.com/${OWNER}/${REPO}/compare`;
+
+const DEFAULT_CHANGELOG_FILE = 'CHANGELOG.md';
+
+/** Used as the changelog heading when the release version isn't known yet. */
+const PLACEHOLDER_VERSION = 'X.X.X';
 
 // ── Section configuration ───────────────────────────────────────────────────
 
@@ -124,17 +142,6 @@ const SECTION_ORDER = [
   'Beta',
 ];
 
-/** PRs with any of these labels are silently excluded from the notes. */
-const SKIP_LABELS = new Set([
-  'skip-release-notes',
-  'no-release-notes',
-  'internal',
-  'dependencies',
-  'chore',
-  'ci',
-  'documentation',
-]);
-
 /** These labels force a PR into the Beta section. */
 const BETA_LABELS = new Set(['beta', 'Beta']);
 
@@ -199,6 +206,8 @@ function parseArgs() {
       ? 'announcement'
       : 'release-notes',
     output: null,
+    changelog: null,
+    version: null,
     token: process.env.GH_TOKEN || null,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -207,6 +216,12 @@ function parseArgs() {
     else if (flag === '--to') args.to = argv[++i];
     else if (flag === '--format') args.format = argv[++i];
     else if (flag === '--output') args.output = argv[++i];
+    else if (flag === '--changelog') {
+      const next = argv[i + 1];
+      args.changelog =
+        next && !next.startsWith('--') ? argv[++i] : DEFAULT_CHANGELOG_FILE;
+    } else if (flag === '--no-changelog') args.changelog = false;
+    else if (flag === '--version') args.version = argv[++i];
     else if (flag === '--token') args.token = argv[++i];
     else if (!flag.startsWith('--') && !args.from) {
       // Positional: first non-flag arg is --from, second is --to
@@ -286,74 +301,14 @@ async function getLatestTag(token) {
 // ── PR analysis ──────────────────────────────────────────────────────────────
 
 /**
- * Check the PR body's answer to the release-notes template question.
- * Returns false only when the maintainer explicitly answered no.
- */
-function includeByBody(body) {
-  if (!body) return true;
-  const lower = body.toLowerCase();
-  const marker = 'should this pr be mentioned in the release notes?';
-  const idx = lower.indexOf(marker);
-  if (idx === -1) return true; // Pre-template PR → include
-
-  // Extract the answer block between this heading and the next ####
-  const after = body.slice(idx + marker.length);
-  const nextSection = after.indexOf('####');
-  const answer = (nextSection === -1 ? after : after.slice(0, nextSection))
-    .trim()
-    .split('\n')[0]
-    .trim()
-    .toLowerCase()
-    .replace(/[.!?]+$/, '');
-
-  if (!answer) return true;
-
-  const negative = new Set(['no', 'n', 'n/a', 'na', '-', 'nope', 'false']);
-  return !negative.has(answer);
-}
-
-function shouldSkipByContent(pr) {
-  const title = (pr.title || '').toLowerCase();
-  const body = (pr.body || '').toLowerCase();
-  const combined = `${title}\n${body}`;
-
-  const dependencyPatterns = [
-    /\bupdate\b.*\bdependenc(y|ies)\b/,
-    /\bdependenc(y|ies)\b.*\bupdate\b/,
-    /\bupdate styled components\b/,
-    /\bbump\b.*\b(dependency|dependencies)\b/,
-    /\bupgrade\b.*\b(dependency|dependencies|styled-components)\b/,
-  ];
-
-  if (dependencyPatterns.some((pattern) => pattern.test(combined))) {
-    return { skip: true, reason: 'dependency' };
-  }
-
-  const chorePatterns = [/\bchore\s*[:(]/, /^new chore\b/];
-
-  if (chorePatterns.some((pattern) => pattern.test(title))) {
-    return { skip: true, reason: 'chore' };
-  }
-
-  const storybookPatterns = [/\bstorybook\b/, /\bchromatic\b/, /\bstories\b/];
-
-  if (storybookPatterns.some((pattern) => pattern.test(title))) {
-    return { skip: true, reason: 'storybook' };
-  }
-
-  return { skip: false, reason: null };
-}
-
-/**
  * Map PR labels to a release-notes section heading.
  * Falls back to title-prefix detection, then "General".
  */
 function getSection(pr) {
   const labelNames = pr.labels.map((l) => l.name);
 
+  if (isTypeScriptChange(pr)) return 'TypeScript';
   if (labelNames.some((l) => BETA_LABELS.has(l))) return 'Beta';
-  if (labelNames.some((l) => l === 'TypeScript' || l === 'typescript'))
-    return 'TypeScript';
 
   for (const label of labelNames) {
     const section = LABEL_SECTION_MAP.get(label);
@@ -389,63 +344,11 @@ function getSection(pr) {
 
 /**
  * Format a single PR as a release-notes bullet entry.
- * Uses the PR title directly (maintainers clean up titles before merging).
+ * Uses the PR description, falling back to the title for empty descriptions.
  */
 function formatEntry(pr) {
   const sentence = formatReleaseSentence(pr).replace(/[.!?]+$/, '');
-  return `- ${sentence}. ([${pr.title} #${pr.number}](${GH_PR_URL}/${pr.number}))`;
-}
-
-function lowerFirst(value) {
-  if (!value) return value;
-  return value.charAt(0).toLowerCase() + value.slice(1);
-}
-
-function formatReleaseSentence(pr) {
-  const raw = pr.title.trim().replace(/[.!?]+$/, '');
-  const fixMatch = raw.match(/^fix\(([^)]+)\):\s*(.+)$/i);
-  if (fixMatch) {
-    const [, area, detail] = fixMatch;
-    return `Fixed ${area} ${lowerFirst(detail)}`;
-  }
-
-  const featMatch = raw.match(/^feat\(([^)]+)\):\s*(.+)$/i);
-  if (featMatch) {
-    const [, area, detail] = featMatch;
-    return `Added ${area} ${lowerFirst(detail)}`;
-  }
-
-  const updateMatch = raw.match(
-    /^(enhance|enhanced|improve|improved)\(([^)]+)\):\s*(.+)$/i,
-  );
-  if (updateMatch) {
-    const [, , area, detail] = updateMatch;
-    return `Enhanced ${area} ${lowerFirst(detail)}`;
-  }
-
-  // Matches common style: "TimeInput - fix input pending"
-  const dashedMatch = raw.match(
-    /^([A-Za-z][A-Za-z0-9/\s-]*)\s*-\s*(fix|feat|add|improve|enhance)\s*(.+)$/i,
-  );
-  if (dashedMatch) {
-    const [, area, verb, detail] = dashedMatch;
-    if (/fix/i.test(verb)) return `Fixed ${area.trim()} ${detail.trim()}`;
-    if (/feat|add/i.test(verb)) return `Added ${area.trim()} ${detail.trim()}`;
-    return `Enhanced ${area.trim()} ${detail.trim()}`;
-  }
-
-  if (/^fix\b/i.test(raw)) return `Fixed ${raw.replace(/^fix\b[:\s-]*/i, '')}`;
-  if (/^feat\b/i.test(raw))
-    return `Added ${raw.replace(/^feat\b[:\s-]*/i, '')}`;
-  if (/^(add|added)\b/i.test(raw))
-    return `Added ${raw.replace(/^(add|added)\b[:\s-]*/i, '')}`;
-  if (/^(improve|improved|enhance|enhanced)\b/i.test(raw))
-    return `Enhanced ${raw.replace(
-      /^(improve|improved|enhance|enhanced)\b[:\s-]*/i,
-      '',
-    )}`;
-
-  return raw.charAt(0).toUpperCase() + raw.slice(1);
+  return `- ${sentence}. ([#${pr.number}](${GH_PR_URL}/${pr.number}))`;
 }
 
 function formatTitlePhrase(title) {
@@ -619,6 +522,7 @@ function mentionsBetaComponent(pr) {
 }
 
 function shouldForceIncludeAsBeta(pr) {
+  if (isTypeScriptChange(pr)) return false;
   if (mentionsBetaComponent(pr)) return true;
   const section = normalizeSection(getSection(pr));
   return section === 'Beta';
@@ -681,7 +585,8 @@ function formatReleaseNotes(sections) {
     const entries = sections.get(name);
     if (!entries || entries.length === 0) continue;
 
-    const heading = `${name}:`;
+    const heading =
+      name === 'Beta' ? 'Beta - APIs are subject to change:' : `${name}:`;
 
     // Only print the section heading when there are multiple sections
     // (matches the pattern: single-section releases omit headings)
@@ -702,6 +607,38 @@ function formatReleaseNotes(sections) {
   }
 
   return lines.join('\n').trim();
+}
+
+/** Changelog headings omit the leading `v` (e.g. `# 2.56.1`). */
+function normalizeVersionHeading(version) {
+  return String(version).trim().replace(/^v/i, '');
+}
+
+/**
+ * Insert the generated notes at the top of the changelog, replacing an
+ * existing entry for the same version when one is already present.
+ */
+function updateChangelog(file, version, markdown) {
+  const heading = `# ${normalizeVersionHeading(version)}`;
+  const entry = `${heading}\n\n${markdown}\n`;
+  const existing = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const lines = existing.split('\n');
+
+  const start = lines.findIndex((line) => line.trim() === heading);
+  let updated;
+  if (start === -1) {
+    updated = `${entry}\n${existing}`;
+  } else {
+    let end = start + 1;
+    while (end < lines.length && !/^# /.test(lines[end])) end += 1;
+    const before = lines.slice(0, start).join('\n');
+    const prefix = before && !before.endsWith('\n') ? `${before}\n` : before;
+    const rest = lines.slice(end).join('\n');
+    updated = `${prefix}${entry}\n${rest}`;
+  }
+
+  writeFileSync(file, updated, 'utf8');
+  console.error(`Changelog updated at ${file} under "${heading}".`);
 }
 
 function describeHighlightGroup(components, singular, plural, article) {
@@ -838,33 +775,14 @@ const args = parseArgs();
   let skipped = 0;
 
   for (const pr of prs) {
-    const labels = pr.labels.map((l) => l.name);
-
-    if (labels.some((l) => SKIP_LABELS.has(l))) {
-      console.error(`  skip [label]   #${pr.number}: ${pr.title}`);
+    const skipReason = getSkipReason(pr);
+    if (skipReason) {
+      console.error(`  skip [${skipReason}] #${pr.number}: ${pr.title}`);
       skipped++;
       continue;
     }
+
     const forceIncludeAsBeta = shouldForceIncludeAsBeta(pr);
-    if (!forceIncludeAsBeta && !includeByBody(pr.body)) {
-      console.error(`  skip [body]    #${pr.number}: ${pr.title}`);
-      skipped++;
-      continue;
-    }
-
-    const contentSkip = shouldSkipByContent(pr);
-    if (contentSkip.skip) {
-      console.error(
-        `  skip [${contentSkip.reason}] #${pr.number}: ${pr.title}`,
-      );
-      skipped++;
-      continue;
-    }
-
-    if (forceIncludeAsBeta && !includeByBody(pr.body)) {
-      console.error(`  include [beta-override] #${pr.number}: ${pr.title}`);
-    }
-
     const section = forceIncludeAsBeta ? 'Beta' : getSection(pr);
     console.error(`  include [${section}] #${pr.number}: ${pr.title}`);
 
@@ -901,6 +819,19 @@ const args = parseArgs();
     console.error(`Release notes written to ${args.output}`);
   } else {
     process.stdout.write(`${markdown}\n`);
+  }
+
+  // Updating the changelog is the default unless notes were sent elsewhere.
+  const changelogFile =
+    args.changelog === false || args.format === 'announcement'
+      ? null
+      : args.changelog || (args.output ? null : DEFAULT_CHANGELOG_FILE);
+
+  if (changelogFile) {
+    const version =
+      args.version ||
+      (/^v?\d+\.\d+\.\d+$/i.test(toValue) ? toValue : PLACEHOLDER_VERSION);
+    updateChangelog(changelogFile, version, markdown);
   }
 })().catch((err) => {
   console.error(err.message || err);

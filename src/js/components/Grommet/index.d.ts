@@ -11,6 +11,11 @@ export interface GrommetProps {
   dir?: 'rtl';
   full?: boolean | 'min';
   options?: {
+    /**
+     * Legacy compatibility fallback: restores the pre-WCAG color heuristic,
+     * which may select foreground colors that fail WCAG contrast requirements.
+     */
+    legacyColorIsDark?: boolean;
     button?: { childrenPlain?: boolean };
     box?: {
       cssGap?: boolean;
@@ -224,8 +229,11 @@ export interface GrommetProps {
         skipTo?: string;
       };
       stepper?: {
+        completed?: string;
+        error?: string;
         progress?: string;
         step?: string;
+        subStep?: string;
       };
       tabs?: {
         nextTab?: string;
@@ -238,6 +246,7 @@ export interface GrommetProps {
         activeSectionValue?: string;
         chooseTime?: string;
         currentValue?: string;
+        currentValueWithoutSeconds?: string;
         inputLabel?: string;
         invalidTime?: string;
         openDrop?: string;
@@ -247,6 +256,7 @@ export interface GrommetProps {
         sectionSeconds?: string;
       };
       textInput?: {
+        clear?: string;
         enterSelect?: string;
         hidePassword?: string;
         showPassword?: string;
