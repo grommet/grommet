@@ -1,5 +1,6 @@
+// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
+// SPDX-License-Identifier: Apache-2.0
 import React from 'react';
-import range from 'lodash/range';
 import '@testing-library/jest-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import 'jest-styled-components';
@@ -669,18 +670,21 @@ describe('Data', () => {
             properties={{
               selectMultiple: {
                 label: 'SelectMultiple Name',
-                options: range(9).map((i) => ({
+                options: Array.from({ length: 9 }, (_, i) => ({
                   value: `selectmultiple${i}`,
                   label: `SelectMultiple Name ${i}`,
                 })),
               },
               selectMultipleSimple: {
                 label: 'SelectMultiple Simple Name',
-                options: range(9).map((i) => `selectmultiple-simple${i}`),
+                options: Array.from(
+                  { length: 9 },
+                  (_, i) => `selectmultiple-simple${i}`,
+                ),
               },
               checkBoxGroup: {
                 label: 'CheckBoxGroup Name',
-                options: range(4).map((i) => ({
+                options: Array.from({ length: 4 }, (_, i) => ({
                   value: `checkboxgroup${i}`,
                   label: `CheckBoxGroup Name ${i}`,
                 })),

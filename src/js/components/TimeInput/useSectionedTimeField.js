@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 /* eslint-disable no-nested-ternary */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef } from 'react';
 
+import { useSectionedField } from '../../utils/useSectionedField';
 import {
   defaultSections,
   hasAnyValue,
@@ -123,35 +124,25 @@ export const useSectionedTimeField = ({
     previousValue: undefined,
     firstDigit: undefined,
   });
-  const preserveIncompleteSectionsRef = useRef(false);
-  // Track pending single digit for display without committing
-  const [pendingDigits, setPendingDigits] = useState({});
-  const parsedValue = useMemo(
-    () => isoTimeToSections(normalizeToIsoTime(value), format),
-    [format, value],
+  const parseValue = useCallback(
+    (nextValue) => isoTimeToSections(normalizeToIsoTime(nextValue), format),
+    [format],
   );
-
-  const [sections, setSections] = useState(
-    parsedValue || defaultSections(format),
-  );
-  const [activeSection, setActiveSection] = useState(
-    sectionOrder[0] || SECTION_HOUR,
-  );
-
-  useEffect(() => {
-    if (!sectionOrder.includes(activeSection)) {
-      setActiveSection(sectionOrder[0] || SECTION_HOUR);
-    }
-  }, [activeSection, sectionOrder]);
-
-  useEffect(() => {
-    if (!parsedValue && preserveIncompleteSectionsRef.current) {
-      preserveIncompleteSectionsRef.current = false;
-      return;
-    }
-
-    setSections(parsedValue || defaultSections(format));
-  }, [parsedValue, format]);
+  const getDefaultValue = useCallback(() => defaultSections(format), [format]);
+  const {
+    activeSection,
+    pendingDigits,
+    preserveIncompleteSectionsRef,
+    sections,
+    setActiveSection,
+    setPendingDigits,
+    setSections,
+  } = useSectionedField({
+    value,
+    parseValue,
+    defaultValue: getDefaultValue,
+    sectionOrder,
+  });
 
   const displayValue = useMemo(() => {
     if (!hasAnyValue(sections)) return '';
@@ -171,7 +162,7 @@ export const useSectionedTimeField = ({
   }, [sectionOrder, sections, pendingDigits]);
 
   const commitSections = useCallback(
-    (nextSections) => {
+    (nextSections, changedSection) => {
       setSections(nextSections);
 
       const complete = sectionOrder.every(
@@ -200,21 +191,27 @@ export const useSectionedTimeField = ({
       const hasIncompleteSections = !complete || !allValid;
       preserveIncompleteSectionsRef.current =
         hasIncompleteSections && hasAnyValue(nextSections);
-      onCommit(nextSections, nextValue);
+      onCommit(nextSections, nextValue, changedSection);
     },
-    [onCommit, sectionOrder, format],
+    [
+      format,
+      onCommit,
+      preserveIncompleteSectionsRef,
+      sectionOrder,
+      setSections,
+    ],
   );
 
   const setSectionValue = useCallback(
     (section, rawValue) => {
       const key = sectionKey(section);
       const next = { ...sections, [key]: rawValue };
-      commitSections(next);
+      commitSections(next, section);
       // Clear any pending first-digit overlay, since it's now stale
       // relative to the section value we just committed.
       setPendingDigits({});
     },
-    [commitSections, sections],
+    [commitSections, sections, setPendingDigits],
   );
 
   const moveSection = useCallback(
@@ -228,11 +225,11 @@ export const useSectionedTimeField = ({
       setActiveSection(nextSection);
       return nextSection;
     },
-    [activeSection, sectionOrder],
+    [activeSection, sectionOrder, setActiveSection],
   );
 
   const incrementSection = useCallback(
-    (section, delta) => {
+    (section, delta, isDrop) => {
       if (section === SECTION_PERIOD) {
         setSectionValue(section, sections.period === 'AM' ? 'PM' : 'AM');
         return;
@@ -242,6 +239,14 @@ export const useSectionedTimeField = ({
       const maxValue = sectionMax(section, format);
       const key = sectionKey(section);
       const current = sections[key];
+
+      if (current === undefined) {
+        setSectionValue(
+          section,
+          isDrop ? minValue : delta > 0 ? minValue : maxValue,
+        );
+        return;
+      }
 
       const step =
         section === SECTION_MINUTE
@@ -278,8 +283,7 @@ export const useSectionedTimeField = ({
             options[options.length - 1];
         }
       } else {
-        const base = current === undefined ? minValue : current;
-        next = base + delta;
+        next = current + delta;
         if (next > maxValue) next = minValue;
         if (next < minValue) next = maxValue;
       }
@@ -346,8 +350,26 @@ export const useSectionedTimeField = ({
             // If second digit is valid for next section, apply it there
             if (digit >= nextMinValue && digit <= nextMaxValue) {
               setSectionValue(nextSection, digit);
-              // Now move to section after that
-              return moveSection(2);
+
+              // If the digit can still be followed by another one (e.g. "4"
+              // in minutes could become "45"), treat it as the first digit
+              // of the next section and wait for the second digit there.
+              if (digit * 10 <= nextMaxValue) {
+                editStateRef.current = {
+                  section: nextSection,
+                  digits: 1,
+                  previousValue: sections[sectionKey(nextSection)],
+                  firstDigit: digit,
+                };
+                return moveSection(1);
+              }
+
+              // Otherwise the next section is complete: move to the section
+              // after that, but don't wrap past the last section during
+              // digit entry
+              const isNextSectionLast =
+                currentSectionIndex + 1 === sectionOrder.length - 1;
+              return moveSection(isNextSectionLast ? 1 : 2);
             }
           }
 
