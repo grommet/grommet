@@ -1843,7 +1843,7 @@ export const generate = (baseSpacing = 24, scale = 6) => {
     },
     page: {
       container: {
-        // any BoxPartThemeType
+        // any BoxPartThemeType and gap
       },
       wide: {
         alignSelf: 'center',

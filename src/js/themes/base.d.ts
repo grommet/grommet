@@ -1882,11 +1882,14 @@ export interface ThemeType {
     };
   };
   page?: {
-    container?: BoxPartThemeType;
+    container?: BoxPartThemeType & Pick<BoxProps, 'gap'>;
     wide?: PageKindThemeType;
     narrow?: PageKindThemeType;
     full?: PageKindThemeType;
-    [key: string]: PageKindThemeType | BoxPartThemeType | undefined;
+    [key: string]:
+      | PageKindThemeType
+      | (BoxPartThemeType & Pick<BoxProps, 'gap'>)
+      | undefined;
   };
   pageHeader?: {
     actions?: BoxProps;

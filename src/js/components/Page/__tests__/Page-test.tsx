@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
 import '@testing-library/jest-dom';
 import 'jest-styled-components';
@@ -172,5 +172,36 @@ describe('Page', () => {
     const page = grommet.firstElementChild as HTMLElement;
 
     expect(page).toHaveStyleRule('padding', '0px');
+  });
+
+  test('applies separate Page and PageContent theme gaps', () => {
+    const gapTheme: ThemeType = {
+      page: {
+        container: { gap: 'medium' },
+        wide: { medium: { gap: 'xlarge' } },
+      },
+    };
+
+    render(
+      <Grommet theme={gapTheme}>
+        <ResponsiveContext.Provider value="medium">
+          <Page role="region" aria-label="Page">
+            <Paragraph>header</Paragraph>
+            <PageContent role="region" aria-label="Content">
+              <Paragraph>first section</Paragraph>
+              <Paragraph>second section</Paragraph>
+            </PageContent>
+          </Page>
+        </ResponsiveContext.Provider>
+      </Grommet>,
+    );
+
+    expect(screen.getByText('header').nextElementSibling).toHaveStyleRule(
+      'height',
+      '24px',
+    );
+    expect(
+      screen.getByText('first section').nextElementSibling,
+    ).toHaveStyleRule('height', '96px');
   });
 });
