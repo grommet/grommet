@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
+// SPDX-License-Identifier: Apache-2.0
 import React, { useEffect, useState } from 'react';
 import { ResponsiveContainerContext, ResponsiveContext } from '../../contexts';
 import { deviceResponsive, getBreakpoint } from '../../utils/responsive';
@@ -9,8 +11,10 @@ const responsiveContainerValue = true;
 export const ResponsiveContainerProvider = ({ container, theme, children }) => {
   const [value, setValue] = useState(
     () =>
-      deviceResponsive(navigator.userAgent, theme) ||
-      theme?.global?.deviceBreakpoints.tablet,
+      deviceResponsive(
+        typeof navigator !== 'undefined' ? navigator.userAgent : undefined,
+        theme,
+      ) || theme?.global?.deviceBreakpoints.tablet,
   );
 
   useEffect(() => {
