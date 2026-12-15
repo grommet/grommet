@@ -9,11 +9,21 @@ import { hpe } from 'grommet-theme-hpe';
 import type { ThemeType } from 'grommet/themes';
 import { deepMerge } from 'grommet/utils';
 
+const contentGap = { gap: 'xlarge' } as const;
+const pageContentSpacing = {
+  xsmall: contentGap,
+  small: contentGap,
+  medium: contentGap,
+  large: contentGap,
+  xlarge: contentGap,
+};
+
 const hpePageSpacingTheme: ThemeType = deepMerge(hpe, {
   page: {
     container: {
       pad: { top: 'large', bottom: 'large' },
     },
+    wide: pageContentSpacing,
   },
   pageHeader: {
     pad: { top: 'none', bottom: 'none' },
@@ -40,14 +50,14 @@ export const PageHeaderSpacing: Story = {
   render: () => (
     <Grommet theme={hpePageSpacingTheme}>
       <Page background="background-back">
-        <PageHeader
-          size="large"
-          title="PageHeader without vertical padding"
-          subtitle="The outer Page owns the spacing."
-        />
         <PageContent
           background={{ fill: 'horizontal', color: 'background-front' }}
         >
+          <PageHeader
+            size="large"
+            title="PageHeader without vertical padding"
+            subtitle="The outer Page provides the vertical padding."
+          />
           <Paragraph>
             PageHeader no longer adds its own top and bottom padding; the Page
             theme provides consistent vertical spacing.

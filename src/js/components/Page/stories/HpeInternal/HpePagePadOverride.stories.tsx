@@ -9,11 +9,22 @@ import { hpe } from 'grommet-theme-hpe';
 import type { ThemeType } from 'grommet/themes';
 import { deepMerge } from 'grommet/utils';
 
+const contentGap = { gap: 'xlarge' } as const;
+const pageContentSpacing = {
+  xsmall: contentGap,
+  small: contentGap,
+  medium: contentGap,
+  large: contentGap,
+  xlarge: contentGap,
+};
+
 const hpePageSpacingTheme: ThemeType = deepMerge(hpe, {
   page: {
     container: {
       pad: { top: 'large', bottom: 'large' },
     },
+    wide: pageContentSpacing,
+    full: pageContentSpacing,
   },
   pageHeader: {
     pad: { top: 'none', bottom: 'none' },

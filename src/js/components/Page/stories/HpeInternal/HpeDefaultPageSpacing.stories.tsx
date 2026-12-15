@@ -61,19 +61,19 @@ export const DefaultPageSpacing: Story = {
   render: () => (
     <Grommet theme={hpePageSpacingTheme}>
       <Page background="background-back">
-        <PageHeader
-          title="Page header"
-          subtitle="The Page theme spaces page regions."
-        />
         <PageContent
           background={{ fill: 'horizontal', color: 'background-front' }}
         >
+          <PageHeader
+            title="Page header"
+            subtitle="PageContent provides the spacing between its children."
+          />
           <Box gap="small">
             <Heading level={2} margin="none">
               First section
             </Heading>
             <Paragraph margin="none">
-              The Page container provides an xxlarge gap between page regions.
+              The Page container provides top and bottom padding.
             </Paragraph>
             <Paragraph margin="none">
               Content containers within a section use a small gap.
