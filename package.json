@@ -47,10 +47,12 @@
     "test-calendar-dateinput": "jest ./src/js/components/Calendar/__tests__/Calendar-test.tsx ./src/js/components/DateInput/__tests__/DateInput-test.tsx",
     "pack": "babel-node ./tools/pack",
     "storybook": "cross-env NODE_ENV=development storybook dev -p 9001 -c storybook",
+    "storybook:hpe": "cross-env GROMMET_HPE_STORYBOOK=true NODE_ENV=development storybook dev -p 9001 -c storybook",
     "start": "webpack serve --config ./e2e/webpack.config.js --mode development",
     "test-e2e": "testcafe chrome:headless e2e/tests",
     "test-e2e-ci": "testcafe chrome --headless=new e2e/tests -r xunit:/tmp/test-results/testcafe/results.xml",
     "build-storybook": "storybook build -c storybook -o storybook-static",
+    "build-storybook:hpe": "cross-env GROMMET_HPE_STORYBOOK=true storybook build -c storybook -o storybook-hpe-static",
     "prettier": "pretty-quick --staged",
     "chromatic": "chromatic"
   },
