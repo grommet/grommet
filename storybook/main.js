@@ -2,6 +2,11 @@
 // SPDX-License-Identifier: Apache-2.0
 const path = require('path');
 
+const hpeInternalStories =
+  process.env.GROMMET_HPE_STORYBOOK === 'true'
+    ? ['../src/js/components/Page/stories/HpeInternal/*.stories.tsx']
+    : [];
+
 module.exports = {
   addons: [
     '@storybook/addon-a11y',
@@ -29,6 +34,7 @@ module.exports = {
     '../src/js/components/**/*stories.js',
     '../src/js/contexts/**/*stories.js',
     '../src/js/contexts/**/stories/*.stories.@(ts|tsx|js|jsx)',
+    ...hpeInternalStories,
   ],
 
   staticDirs: ['./public'],

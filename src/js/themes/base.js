@@ -1098,7 +1098,7 @@ export const generate = (baseSpacing = 24, scale = 6) => {
         },
       },
       drop: {
-        height: 'medium',
+        // height: undefined,
         pad: 'small',
         gap: 'small',
         border: {
@@ -1843,6 +1843,9 @@ export const generate = (baseSpacing = 24, scale = 6) => {
       },
     },
     page: {
+      container: {
+        // any BoxPartThemeType and gap
+      },
       wide: {
         alignSelf: 'center',
         width: {

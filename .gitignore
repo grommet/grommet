@@ -15,6 +15,7 @@ package-lock.json
 # production
 dist
 storybook-static
+storybook-hpe-static
 
 #logs
 npm-debug.log*

@@ -22,7 +22,7 @@ const Page = ({ kind = 'wide', ...rest }) => {
 
   return (
     <PageContext.Provider value={contentValue}>
-      <Box fill="horizontal" {...rest} />
+      <Box fill="horizontal" {...theme.page.container} {...rest} />
     </PageContext.Provider>
   );
 };
