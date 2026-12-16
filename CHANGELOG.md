@@ -6,7 +6,7 @@ General:
 - Added `theme.page.container` styling to the outer Page, allowing Page props such as `pad="none"` to override theme defaults.(#8263)
 - Exported `ExtendType`, `ExtendFn`, `ExtendValue`, and `ExtendProps` from grommet for use with theme types. (#8262)
 - Fixed server-side rendering for Box with `responsive="container"` by safely handling environments without navigator. (#8073)
-- Fixed disabled FormField components outside a Form to suppress validation errors, matching their behavior inside a Form. (#8247)
+- Fixed `disabled` FormField components outside a Form to suppress validation `errors`, matching their behavior inside a Form. (#8247)
 - Fixed Carousel autoplay cleanup to correctly clear its interval when the effect runs again or the component unmounts. (#8018)
 - Fixed TimeInput focus navigation when an overflowing digit moves into the last time section. (#8260)
 
