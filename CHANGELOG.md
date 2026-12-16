@@ -1,12 +1,30 @@
+# 2.60.0
+
+General:
+
+- Fixed `Box` so that `<Box responsive="container">` no longer crashes during server-side rendering. `ResponsiveContainerProvider` read `navigator.userAgent` directly inside its `useState` initializer, which runs on the very first render. Since `navigator` is not defined in Node.js, any SSR pass through `<Box responsive="container">` threw a `ReferenceError` and crashed the render. This guards the access with `typeof navigator !== 'undefined'` so it falls back to `undefined` during SSR. `deviceResponsive()` already handles a missing `userAgent` by falling back to `theme.global.deviceBreakpoints`. ([#8073](https://github.com/grommet/grommet/pull/8073))
+- Fixed the inconsistent disabled-field error behavior between a `FormField` inside a `Form` and one outside of it. `Form`'s `useFormField()` resolves the error as `disabled ? undefined : error`, so a disabled `FormField` inside a `Form` suppresses its error. The default `FormContext` `useFormField()` returned the error unchanged, so **outside** a `Form` the error message, the error-related ARIA attributes and the error background all remained, and the error background could take precedence over the disabled background. The default `useFormField()` now applies the same rule, so a disabled `FormField` behaves consistently whether or not it is nested inside a `Form`. `info` is intentionally not suppressed, matching `Form`. The change is one line of logic in `src/js/components/Form/FormContext.js`. `FormField` already passes `disabled` into `formContext.useFormField({...})`, so no `FormField.js` change is needed. ([#8247](https://github.com/grommet/grommet/pull/8247))
+- Fixed the auto-play timer cleanup in `Carousel`. The autoplay effect stores the id returned by `setInterval` in `timer`, but its cleanup called `clearTimeout(timer)` instead of `clearInterval(timer)`. Mixing the two timer APIs happens to work in some environments but isn't guaranteed, so the interval could keep firing after the effect cleanup ran (e.g. on prop changes or unmount), continuing to auto-advance the Carousel unexpectedly. ([#8018](https://github.com/grommet/grommet/pull/8018))
+- Added `extend?: ExtendType` to `ThemeType.checkBoxGroup.container` in `src/js/themes/base.d.ts`, matching the runtime support in `StyledCheckBoxGroup`. ([#8258](https://github.com/grommet/grommet/pull/8258))
+- Added `theme.page.container` styling to the outer Page. Allows explicit Page props, including `pad="none"`, to override theme defaults. Adds focused tests Includes HPE stories in Netlify PR previews, but excludes them from the default production Storybook. Prevents the story source loader from injecting Storybook metadata into shared theme helpers. ([#8263](https://github.com/grommet/grommet/pull/8263))
+- Enhanced Exports `ExtendType`, `ExtendFn`, `ExtendValue`, and `ExtendProps` from Grommet's theme types. Their definitions are unchanged; consumers can now import them from `grommet`. ([#8262](https://github.com/grommet/grommet/pull/8262))
+
+Beta - APIs are subject to change:
+
+- Added Makes `DateTimeInput`'s calendar and drop customizable, the same way `DateInput`'s already are. It also fixes the drop layout so the calendar's theme sizing takes effect. Both changes came up while building a product wrapper on top of `DateTimeInput`. **1. Two missing props** `DateTimeInput` builds on a `Calendar` and a `Drop`, but it hard-coded both and gave consumers no way to configure them. Grommet's other drop-based inputs already accept these props: `calendarProps`: `DateInput` `dropProps`: `DateInput`, `DropButton`, `MaskedInput`, `Menu`, `Select`, `TextInput`, `Tip` This PR closes that gap: **`calendarProps`** is spread last onto the inner `Calendar`, so callers can set `firstDayOfWeek`, `daysOfWeek`, `bounds`, `disabled` (dates), `reference`, `size`, `showAdjacentDays`, and so on. **`dropProps`** is spread last onto the `Drop`, so callers can set `align`, `stretch`, `trapFocus`, and so on. A `dropProps.align` replaces the default `{ top: 'bottom', left: 'left' }` instead of merging with it. Merging could leave conflicting keys such as `top` and `bottom` set together. **`locale`**: `DateTimeInput` already had this prop, but only the typed field used it, so the calendar's labels were always `en-US`. It now reaches the `Calendar` too, and `calendarProps.locale` still overrides it. **2. Drop layout: the calendar now sets the size** Before, the picker in the drop was a flex row with a fixed height (`theme.dateTimeInput.drop.height`, `medium` = 384px). The `Calendar` was forced to `fill` a 384px-wide box. As a result: `theme.calendar.<size>.daySize` and the calendar `size` had no effect, because day size came from the box. Turning `fill` off left empty space under any calendar smaller than 384px. After: The picker is a `Grid` with three auto-width columns (calendar, divider, time). The row is as tall as the calendar. The `Calendar` no longer gets `fill` or a fixed width, so the theme `daySize` and `calendarProps.size` apply. The time picker sits in a cell that adds no height to the row and stretches to fill it (`height: 0; min-height: max(100%, xsmall)`), so the time columns end where the calendar ends and scroll. **`TimeInput` is not changed.** The base theme no longer sets `dateTimeInput.drop.height`. A theme that sets it still gets a fixed height. The key was never in the theme types, so it's added to `base.d.ts`. Measured in Storybook (HPE theme): | Calendar | Drop before | Drop after | | --- | --- | --- | | Default `daySize` (54.86px) | 384px fixed | ~389px, follows the calendar | | `calendarProps={{ size: 'small' }}` | 384px, mostly empty | 237px | | Theme `daySize: 36px` | 384px, mostly empty | 312px |. ([#8230](https://github.com/grommet/grommet/pull/8230))
+- Fixed a bug in `TimeInput` where focus wraps back to the first section when a typed digit overflows into the next section. **Steps to reproduce** With `format="24"` and no `showSeconds`, type `2` → `5` in the hours (HH) section. Since `25` is not a valid hour, HH becomes `02` and `5` overflows into minutes (MM). The overflow logic then calls `moveSection(2)` to jump two sections ahead. Because MM is the last section, focus wraps back to HH. **Fix** If the section the digit overflowed into is the last one, call `moveSection(1)` instead so focus stays there. ([#8260](https://github.com/grommet/grommet/pull/8260))
+
 # 2.59.0
 
 General:
+
 - Added a `clear` prop to TextInput. (#8189)
 - Added theme support for fine-grained FormField, CheckBox, and RadioButton appearance controls. (#8232)
 - Fixed the TypeScript type of RangeSelectors `onChange`. (#8231)
-- Enhanced Cards to extend GridProps. (#8226) 
+- Enhanced Cards to extend GridProps. (#8226)
 
 Stepper - officially out of beta:
+
 - Added progressive reveal for nested Stepper sub-steps. (#8212)
 - Added a localized “completed” status to Stepper. (#8233)
 - Enhanced Stepper APIs and theming with exported StepperStep, clearer composable step props, StepperStep type exports, configurable connector gaps, and broader Box and Text theme support. (#8215, #8243, #8244)
@@ -14,7 +32,6 @@ Stepper - officially out of beta:
 - Enhanced Stepper connector alignment for indicator border widths and configurable gaps. (#8246)
 - Fixed Stepper screen-reader announcements for nested hierarchy, parent numbering, and error status. (#8238)
 - Fixed Stepper connector rendering for wrapped labels and nested sub-steps. (#8208)
-
 
 # 2.58.0
 
