@@ -84,11 +84,20 @@ const Menu = forwardRef((props, ref) => {
   } = props;
   const { theme, passThemeFlag } = useThemeValue();
   const { format } = useContext(MessageContext);
-  const iconColor = normalizeColor(theme.menu.icons.color || 'control', theme);
-  const iconDisabledColor = normalizeColor(
-    theme.menu.disabled?.icons?.color || theme.menu.icons.color || 'control',
-    theme,
-  );
+  // A theme can set the icon color to undefined explicitly so the icon
+  // takes its color from the Button kind instead of 'control'.
+  const unsetColor = (obj) =>
+    !!obj &&
+    Object.prototype.hasOwnProperty.call(obj, 'color') &&
+    obj.color === undefined;
+  const iconColor = unsetColor(theme.menu.icons)
+    ? undefined
+    : normalizeColor(theme.menu.icons.color || 'control', theme);
+  let iconDisabledColor;
+  if (theme.menu.disabled?.icons?.color)
+    iconDisabledColor = normalizeColor(theme.menu.disabled.icons.color, theme);
+  else if (!unsetColor(theme.menu.disabled?.icons))
+    iconDisabledColor = iconColor;
   // need to destructure the align otherwise it will get passed through
   // to DropButton and override prop values
   const { align: themeDropAlign, ...themeDropProps } = theme.menu.drop;
