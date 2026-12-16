@@ -1,3 +1,7 @@
 [build]
   command = "yarn build-storybook"
   publish = "storybook-static"
+
+[context.deploy-preview]
+  command = "yarn build-storybook:hpe"
+  publish = "storybook-hpe-static"

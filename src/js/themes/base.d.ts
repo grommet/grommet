@@ -69,6 +69,19 @@ type BoxStateThemeType = Pick<
   'background' | 'border' | 'elevation' | 'pad' | 'round'
 >;
 
+type PageKindThemeType = {
+  alignSelf?: AlignContentType;
+  width?:
+    | string
+    | {
+        min: string;
+        max: string;
+      };
+  small?: BoxProps;
+  medium?: BoxProps;
+  large?: BoxProps;
+};
+
 /** Text presentation properties shared by themeable component text parts. */
 type TextThemeType = Pick<TextProps, 'color' | 'size' | 'weight'>;
 
@@ -965,7 +978,9 @@ export interface ThemeType {
     };
   };
   checkBoxGroup?: {
-    container?: BoxProps;
+    container?: BoxProps & {
+      extend?: ExtendType;
+    };
   };
   clock?: {
     analog?: {
@@ -1867,18 +1882,14 @@ export interface ThemeType {
     };
   };
   page?: {
-    [key: string]: {
-      alignSelf?: AlignContentType;
-      width?:
-        | string
-        | {
-            min: string;
-            max: string;
-          };
-      small?: BoxProps;
-      medium?: BoxProps;
-      large?: BoxProps;
-    };
+    container?: BoxPartThemeType & Pick<BoxProps, 'gap'>;
+    wide?: PageKindThemeType;
+    narrow?: PageKindThemeType;
+    full?: PageKindThemeType;
+    [key: string]:
+      | PageKindThemeType
+      | (BoxPartThemeType & Pick<BoxProps, 'gap'>)
+      | undefined;
   };
   pageHeader?: {
     actions?: BoxProps;
