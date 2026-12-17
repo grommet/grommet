@@ -41,6 +41,7 @@ import { DateInputPropTypes } from './propTypes';
 import { getOutputFormat } from '../Calendar/Calendar';
 import { CopyButton } from '../TextInput/CopyButton';
 import { useThemeValue } from '../../utils/useThemeValue';
+import { edgeStyle } from '../../utils/styles';
 
 const StyledDateInputContainer = styled(Box).withConfig({
   // to not pass props on dom through Box
@@ -60,6 +61,13 @@ const StyledDateInputContainer = styled(Box).withConfig({
         `
       : readOnly;
   }}}
+`;
+
+const StyledButton = styled(Button)`
+  ${(props) =>
+    !props.theme.button.default
+      ? edgeStyle('padding', props.pad, false, undefined, props.theme)
+      : ''}
 `;
 
 const getReference = (value) => {
@@ -349,16 +357,14 @@ Use the icon prop instead.`,
         value={value}
       />
     ) : (
-      <Button
+      <StyledButton
         onClick={open ? closeCalendar : openCalendar}
         disabled={disabled}
         plain
         icon={icon || MaskedInputIcon || <CalendarIcon size={iconSize} />}
-        margin={
-          reverse
-            ? { left: theme.dateInput.button?.margin }
-            : { right: theme.dateInput.button?.margin }
-        }
+        pad={{
+          horizontal: theme.dateInput.button?.pad,
+        }}
       />
     );
 
