@@ -58,7 +58,7 @@ var ArrayOfFormFields = exports.ArrayOfFormFields = function ArrayOfFormFields()
         align: "center"
       }, /*#__PURE__*/_react["default"].createElement(_grommet.FormField, {
         label: "Phone Number",
-        htmlFor: "phone number",
+        htmlFor: "phone-number-" + index,
         name: "phones[" + index + "].number",
         required: true,
         validate: [{
@@ -69,12 +69,12 @@ var ArrayOfFormFields = exports.ArrayOfFormFields = function ArrayOfFormFields()
         }]
       }, /*#__PURE__*/_react["default"].createElement(_grommet.TextInput, {
         "aria-required": true,
-        id: "phone number",
-        name: "phone number",
+        id: "phone-number-" + index,
+        name: "phones[" + index + "].number",
         type: "tel"
       })), /*#__PURE__*/_react["default"].createElement(_grommet.FormField, {
         label: "Extension",
-        htmlFor: "extension",
+        htmlFor: "extension-" + index,
         name: "phones[" + index + "].ext",
         validate: [{
           regexp: /^[0-9]*$/
@@ -83,8 +83,8 @@ var ArrayOfFormFields = exports.ArrayOfFormFields = function ArrayOfFormFields()
           return undefined;
         }]
       }, /*#__PURE__*/_react["default"].createElement(_grommet.TextInput, {
-        id: "extension",
-        name: "extension",
+        id: "extension-" + index,
+        name: "phones[" + index + "].ext",
         type: "tel"
       })), /*#__PURE__*/_react["default"].createElement(_grommet.Box, null, /*#__PURE__*/_react["default"].createElement(_grommet.Button, {
         icon: /*#__PURE__*/_react["default"].createElement(_grommetIcons.Trash, null),

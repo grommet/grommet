@@ -27,17 +27,26 @@ export var StyledDateTimeInputContainer = styled(Box).withConfig({
 }, function (props) {
   return props.focusIndicator !== false && css(["&:focus-within:not(:has(button:focus-visible)){", "}"], focusStyle());
 });
+
+// Adds no height to the picker row, so the calendar sets it; the time
+// columns fill and scroll within it.
+export var StyledDateTimeInputTimeCell = styled(Box).withConfig({
+  displayName: "StyledDateTimeInput__StyledDateTimeInputTimeCell",
+  componentId: "sc-d6m1ya-1"
+})(["height:0;min-height:max(100%,", ");"], function (props) {
+  return props.theme.global.size.xsmall;
+});
 export var StyledDateTimeInput = styled.input.withConfig(styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput",
-  componentId: "sc-d6m1ya-1"
+  componentId: "sc-d6m1ya-2"
 })(["", " ", " position:relative;pointer-events:none;color:transparent;caret-color:transparent;text-shadow:none;&::selection{background:transparent;color:transparent;}&::placeholder{color:transparent;}"], inputStyle, plainInputStyle);
 export var StyledDateTimeInputField = styled.div.withConfig(styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputField",
-  componentId: "sc-d6m1ya-2"
+  componentId: "sc-d6m1ya-3"
 })(["position:relative;flex:1 1 auto;min-width:0;"]);
 export var StyledDateTimeInputDisplay = styled.div.withConfig(styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputDisplay",
-  componentId: "sc-d6m1ya-3"
+  componentId: "sc-d6m1ya-4"
 })(["position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;", ""], function (props) {
   var inputPad = props.theme.global.input.pad;
   if (inputPad !== undefined) return edgeStyle('padding', inputPad, props.responsive, props.theme.box.responsiveBreakpoint, props.theme);
@@ -45,7 +54,7 @@ export var StyledDateTimeInputDisplay = styled.div.withConfig(styledComponentsCo
 });
 export var StyledDateTimeInputSeparator = styled.span.withConfig(styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputSeparator",
-  componentId: "sc-d6m1ya-4"
+  componentId: "sc-d6m1ya-5"
 })(["display:inline-flex;align-items:center;line-height:inherit;color:", ";padding-inline:", ";", ""], function (props) {
   return normalizeColor(props.$filled ? 'text' : props.theme.global.colors.placeholder, props.theme);
 }, function (props) {
@@ -56,7 +65,7 @@ export var StyledDateTimeInputSeparator = styled.span.withConfig(styledComponent
 });
 export var StyledDateTimeInputSegment = styled.span.withConfig(styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputSegment",
-  componentId: "sc-d6m1ya-5"
+  componentId: "sc-d6m1ya-6"
 })(["&:focus{outline:none;}display:inline-flex;align-items:center;position:relative;line-height:inherit;color:", ";", " ", ""], function (props) {
   return normalizeColor(props.$filled ? 'text' : props.theme.global.colors.placeholder, props.theme);
 }, function (props) {

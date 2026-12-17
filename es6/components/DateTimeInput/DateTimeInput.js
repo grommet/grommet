@@ -1,4 +1,4 @@
-var _excluded = ["defaultValue", "disabled", "format", "id", "inline", "locale", "messages", "minuteStep", "name", "onChange", "plain", "focusIndicator", "readOnly", "showSeconds", "value"];
+var _excluded = ["calendarProps", "defaultValue", "disabled", "dropProps", "format", "id", "inline", "locale", "messages", "minuteStep", "name", "onChange", "plain", "focusIndicator", "readOnly", "showSeconds", "value"];
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
@@ -17,11 +17,12 @@ import { Button } from '../Button';
 import { Calendar } from '../Calendar';
 import { Drop } from '../Drop';
 import { FormContext } from '../Form';
+import { Grid } from '../Grid';
 import { Keyboard } from '../Keyboard';
 import { TimeInput } from '../TimeInput';
 import { defaultHourForFormat } from '../TimeInput/utils';
 import { getSectionKeyFromType, getSectionNameFromType, getSectionTokenFromType } from '../../utils/sectionHelpers';
-import { StyledDateTimeInput, StyledDateTimeInputContainer, StyledDateTimeInputDisplay, StyledDateTimeInputField, StyledDateTimeInputSegment, StyledDateTimeInputSeparator } from './StyledDateTimeInput';
+import { StyledDateTimeInput, StyledDateTimeInputContainer, StyledDateTimeInputDisplay, StyledDateTimeInputField, StyledDateTimeInputSegment, StyledDateTimeInputSeparator, StyledDateTimeInputTimeCell } from './StyledDateTimeInput';
 import { DateTimeInputPropTypes } from './propTypes';
 var SECTION_DAY = 0;
 var SECTION_MONTH = 1;
@@ -330,9 +331,11 @@ var formatSectionText = function formatSectionText(section, value) {
   return pad(value);
 };
 var DateTimeInput = /*#__PURE__*/forwardRef(function (_ref, refArg) {
-  var _theme$dateTimeInput, _theme$global$edgeSiz, _theme$global$edgeSiz2, _theme$dateTimeInput2, _theme$dateTimeInput3, _theme$dateTimeInput4, _theme$dateTimeInput5, _theme$dateTimeInput6, _theme$calendar, _theme$dateTimeInput7, _theme$dateTimeInput8, _theme$dateTimeInput9, _theme$dateTimeInput0;
-  var defaultValue = _ref.defaultValue,
+  var _theme$dateTimeInput, _theme$global$edgeSiz, _theme$global$edgeSiz2, _theme$dateTimeInput2, _dropProps$id, _theme$dateTimeInput3, _theme$dateTimeInput4, _theme$dateTimeInput5, _theme$dateTimeInput6, _theme$calendar, _theme$dateTimeInput7, _theme$dateTimeInput8, _theme$dateTimeInput9, _theme$dateTimeInput0;
+  var calendarProps = _ref.calendarProps,
+    defaultValue = _ref.defaultValue,
     disabled = _ref.disabled,
+    dropProps = _ref.dropProps,
     format = _ref.format,
     id = _ref.id,
     _ref$inline = _ref.inline,
@@ -937,7 +940,7 @@ var DateTimeInput = /*#__PURE__*/forwardRef(function (_ref, refArg) {
   var CalendarIcon = ((_theme$dateTimeInput2 = theme.dateTimeInput) == null || (_theme$dateTimeInput2 = _theme$dateTimeInput2.icon) == null ? void 0 : _theme$dateTimeInput2.calendar) || GrommetCalendarIcon;
   var dropTarget = containerRef.current;
   var generatedId = useId();
-  var dropId = (id || generatedId) + "__drop";
+  var dropId = (_dropProps$id = dropProps == null ? void 0 : dropProps.id) != null ? _dropProps$id : (id || generatedId) + "__drop";
   var hiddenInput = name ? /*#__PURE__*/React.createElement("input", {
     "aria-hidden": "true",
     name: name,
@@ -946,12 +949,11 @@ var DateTimeInput = /*#__PURE__*/forwardRef(function (_ref, refArg) {
     type: "hidden",
     value: value || ''
   }) : null;
-  var pickerContent = /*#__PURE__*/React.createElement(Box, {
+  var pickerContent = /*#__PURE__*/React.createElement(Grid, {
     role: "group",
     "aria-label": groupLabel,
     "aria-labelledby": formFieldLabelId,
-    direction: "row",
-    cssGap: true,
+    columns: ['auto', 'auto', 'auto'],
     pad: (_theme$dateTimeInput3 = theme.dateTimeInput) == null || (_theme$dateTimeInput3 = _theme$dateTimeInput3.drop) == null ? void 0 : _theme$dateTimeInput3.pad,
     gap: (_theme$dateTimeInput4 = theme.dateTimeInput) == null || (_theme$dateTimeInput4 = _theme$dateTimeInput4.drop) == null ? void 0 : _theme$dateTimeInput4.gap,
     height: (_theme$dateTimeInput5 = theme.dateTimeInput) == null || (_theme$dateTimeInput5 = _theme$dateTimeInput5.drop) == null ? void 0 : _theme$dateTimeInput5.height
@@ -966,21 +968,20 @@ var DateTimeInput = /*#__PURE__*/forwardRef(function (_ref, refArg) {
       }
     }
   }, /*#__PURE__*/React.createElement(Box, {
-    width: "medium",
     flex: false
-  }, /*#__PURE__*/React.createElement(Calendar, {
+  }, /*#__PURE__*/React.createElement(Calendar, _extends({
     date: getCalendarDate(sections),
     initialFocus: inline ? undefined : 'days',
     onSelect: disabled || readOnly ? undefined : handleCalendarSelect,
-    fill: true
-  }))), /*#__PURE__*/React.createElement(Box, {
+    locale: locale || undefined
+  }, calendarProps)))), /*#__PURE__*/React.createElement(Box, {
     alignSelf: "stretch",
     border: {
       side: 'start',
       color: (_theme$dateTimeInput7 = theme.dateTimeInput) == null || (_theme$dateTimeInput7 = _theme$dateTimeInput7.drop) == null || (_theme$dateTimeInput7 = _theme$dateTimeInput7.border) == null ? void 0 : _theme$dateTimeInput7.color,
       size: (_theme$dateTimeInput8 = theme.dateTimeInput) == null || (_theme$dateTimeInput8 = _theme$dateTimeInput8.drop) == null || (_theme$dateTimeInput8 = _theme$dateTimeInput8.border) == null ? void 0 : _theme$dateTimeInput8.size
     }
-  }), /*#__PURE__*/React.createElement(TimeInput, {
+  }), /*#__PURE__*/React.createElement(StyledDateTimeInputTimeCell, passThemeFlag, /*#__PURE__*/React.createElement(TimeInput, {
     inline: true,
     format: resolvedFormat,
     focusOnOpen: false,
@@ -991,9 +992,8 @@ var DateTimeInput = /*#__PURE__*/forwardRef(function (_ref, refArg) {
     disabled: disabled,
     readOnly: readOnly,
     onChange: disabled || readOnly ? undefined : handleTimeSelect,
-    onPartialChange: disabled || readOnly ? undefined : handleTimePartialChange,
-    fill: true
-  }));
+    onPartialChange: disabled || readOnly ? undefined : handleTimePartialChange
+  })));
   if (inline) {
     return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("input", _extends({}, rest, {
       "aria-hidden": "true",
@@ -1092,7 +1092,7 @@ var DateTimeInput = /*#__PURE__*/forwardRef(function (_ref, refArg) {
     "aria-expanded": open,
     "aria-controls": dropId,
     onClick: open ? closePicker : openPicker
-  })), hiddenInput, open && /*#__PURE__*/React.createElement(Drop, {
+  })), hiddenInput, open && /*#__PURE__*/React.createElement(Drop, _extends({
     id: dropId,
     target: dropTarget,
     align: {
@@ -1101,7 +1101,7 @@ var DateTimeInput = /*#__PURE__*/forwardRef(function (_ref, refArg) {
     },
     onEsc: closePicker,
     onClickOutside: closePicker
-  }, pickerContent)));
+  }, dropProps), pickerContent)));
 });
 DateTimeInput.displayName = 'DateTimeInput';
 if (process.env.NODE_ENV !== 'production') {

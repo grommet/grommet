@@ -16,13 +16,14 @@ var _Button = require("../Button");
 var _Calendar2 = require("../Calendar");
 var _Drop = require("../Drop");
 var _Form = require("../Form");
+var _Grid = require("../Grid");
 var _Keyboard = require("../Keyboard");
 var _TimeInput = require("../TimeInput");
 var _utils2 = require("../TimeInput/utils");
 var _sectionHelpers = require("../../utils/sectionHelpers");
 var _StyledDateTimeInput = require("./StyledDateTimeInput");
 var _propTypes = require("./propTypes");
-var _excluded = ["defaultValue", "disabled", "format", "id", "inline", "locale", "messages", "minuteStep", "name", "onChange", "plain", "focusIndicator", "readOnly", "showSeconds", "value"];
+var _excluded = ["calendarProps", "defaultValue", "disabled", "dropProps", "format", "id", "inline", "locale", "messages", "minuteStep", "name", "onChange", "plain", "focusIndicator", "readOnly", "showSeconds", "value"];
 var cache;
 function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var r, c, a = Object.defineProperty, n = { __proto__: null, "default": e }; if (Object(e) !== e) return n; if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) { if (cache.has(e)) return cache.get(e); cache.set(e, n); } for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]); return n; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
@@ -335,9 +336,11 @@ var formatSectionText = function formatSectionText(section, value) {
   return (0, _dates.pad)(value);
 };
 var DateTimeInput = exports.DateTimeInput = /*#__PURE__*/(0, _react.forwardRef)(function (_ref, refArg) {
-  var _theme$dateTimeInput, _theme$global$edgeSiz, _theme$global$edgeSiz2, _theme$dateTimeInput2, _theme$dateTimeInput3, _theme$dateTimeInput4, _theme$dateTimeInput5, _theme$dateTimeInput6, _theme$calendar, _theme$dateTimeInput7, _theme$dateTimeInput8, _theme$dateTimeInput9, _theme$dateTimeInput0;
-  var defaultValue = _ref.defaultValue,
+  var _theme$dateTimeInput, _theme$global$edgeSiz, _theme$global$edgeSiz2, _theme$dateTimeInput2, _dropProps$id, _theme$dateTimeInput3, _theme$dateTimeInput4, _theme$dateTimeInput5, _theme$dateTimeInput6, _theme$calendar, _theme$dateTimeInput7, _theme$dateTimeInput8, _theme$dateTimeInput9, _theme$dateTimeInput0;
+  var calendarProps = _ref.calendarProps,
+    defaultValue = _ref.defaultValue,
     disabled = _ref.disabled,
+    dropProps = _ref.dropProps,
     format = _ref.format,
     id = _ref.id,
     _ref$inline = _ref.inline,
@@ -942,7 +945,7 @@ var DateTimeInput = exports.DateTimeInput = /*#__PURE__*/(0, _react.forwardRef)(
   var CalendarIcon = ((_theme$dateTimeInput2 = theme.dateTimeInput) == null || (_theme$dateTimeInput2 = _theme$dateTimeInput2.icon) == null ? void 0 : _theme$dateTimeInput2.calendar) || _Calendar.Calendar;
   var dropTarget = containerRef.current;
   var generatedId = (0, _react.useId)();
-  var dropId = (id || generatedId) + "__drop";
+  var dropId = (_dropProps$id = dropProps == null ? void 0 : dropProps.id) != null ? _dropProps$id : (id || generatedId) + "__drop";
   var hiddenInput = name ? /*#__PURE__*/_react["default"].createElement("input", {
     "aria-hidden": "true",
     name: name,
@@ -951,12 +954,11 @@ var DateTimeInput = exports.DateTimeInput = /*#__PURE__*/(0, _react.forwardRef)(
     type: "hidden",
     value: value || ''
   }) : null;
-  var pickerContent = /*#__PURE__*/_react["default"].createElement(_Box.Box, {
+  var pickerContent = /*#__PURE__*/_react["default"].createElement(_Grid.Grid, {
     role: "group",
     "aria-label": groupLabel,
     "aria-labelledby": formFieldLabelId,
-    direction: "row",
-    cssGap: true,
+    columns: ['auto', 'auto', 'auto'],
     pad: (_theme$dateTimeInput3 = theme.dateTimeInput) == null || (_theme$dateTimeInput3 = _theme$dateTimeInput3.drop) == null ? void 0 : _theme$dateTimeInput3.pad,
     gap: (_theme$dateTimeInput4 = theme.dateTimeInput) == null || (_theme$dateTimeInput4 = _theme$dateTimeInput4.drop) == null ? void 0 : _theme$dateTimeInput4.gap,
     height: (_theme$dateTimeInput5 = theme.dateTimeInput) == null || (_theme$dateTimeInput5 = _theme$dateTimeInput5.drop) == null ? void 0 : _theme$dateTimeInput5.height
@@ -971,21 +973,20 @@ var DateTimeInput = exports.DateTimeInput = /*#__PURE__*/(0, _react.forwardRef)(
       }
     }
   }, /*#__PURE__*/_react["default"].createElement(_Box.Box, {
-    width: "medium",
     flex: false
-  }, /*#__PURE__*/_react["default"].createElement(_Calendar2.Calendar, {
+  }, /*#__PURE__*/_react["default"].createElement(_Calendar2.Calendar, _extends({
     date: getCalendarDate(sections),
     initialFocus: inline ? undefined : 'days',
     onSelect: disabled || readOnly ? undefined : handleCalendarSelect,
-    fill: true
-  }))), /*#__PURE__*/_react["default"].createElement(_Box.Box, {
+    locale: locale || undefined
+  }, calendarProps)))), /*#__PURE__*/_react["default"].createElement(_Box.Box, {
     alignSelf: "stretch",
     border: {
       side: 'start',
       color: (_theme$dateTimeInput7 = theme.dateTimeInput) == null || (_theme$dateTimeInput7 = _theme$dateTimeInput7.drop) == null || (_theme$dateTimeInput7 = _theme$dateTimeInput7.border) == null ? void 0 : _theme$dateTimeInput7.color,
       size: (_theme$dateTimeInput8 = theme.dateTimeInput) == null || (_theme$dateTimeInput8 = _theme$dateTimeInput8.drop) == null || (_theme$dateTimeInput8 = _theme$dateTimeInput8.border) == null ? void 0 : _theme$dateTimeInput8.size
     }
-  }), /*#__PURE__*/_react["default"].createElement(_TimeInput.TimeInput, {
+  }), /*#__PURE__*/_react["default"].createElement(_StyledDateTimeInput.StyledDateTimeInputTimeCell, passThemeFlag, /*#__PURE__*/_react["default"].createElement(_TimeInput.TimeInput, {
     inline: true,
     format: resolvedFormat,
     focusOnOpen: false,
@@ -996,9 +997,8 @@ var DateTimeInput = exports.DateTimeInput = /*#__PURE__*/(0, _react.forwardRef)(
     disabled: disabled,
     readOnly: readOnly,
     onChange: disabled || readOnly ? undefined : handleTimeSelect,
-    onPartialChange: disabled || readOnly ? undefined : handleTimePartialChange,
-    fill: true
-  }));
+    onPartialChange: disabled || readOnly ? undefined : handleTimePartialChange
+  })));
   if (inline) {
     return /*#__PURE__*/_react["default"].createElement(_react["default"].Fragment, null, /*#__PURE__*/_react["default"].createElement("input", _extends({}, rest, {
       "aria-hidden": "true",
@@ -1097,7 +1097,7 @@ var DateTimeInput = exports.DateTimeInput = /*#__PURE__*/(0, _react.forwardRef)(
     "aria-expanded": open,
     "aria-controls": dropId,
     onClick: open ? closePicker : openPicker
-  })), hiddenInput, open && /*#__PURE__*/_react["default"].createElement(_Drop.Drop, {
+  })), hiddenInput, open && /*#__PURE__*/_react["default"].createElement(_Drop.Drop, _extends({
     id: dropId,
     target: dropTarget,
     align: {
@@ -1106,7 +1106,7 @@ var DateTimeInput = exports.DateTimeInput = /*#__PURE__*/(0, _react.forwardRef)(
     },
     onEsc: closePicker,
     onClickOutside: closePicker
-  }, pickerContent)));
+  }, dropProps), pickerContent)));
 });
 DateTimeInput.displayName = 'DateTimeInput';
 if (process.env.NODE_ENV !== 'production') {

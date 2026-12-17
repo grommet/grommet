@@ -10,8 +10,10 @@ function _interopRequireDefault(e) { return e && e.__esModule ? e : { "default":
 var PropType = {};
 if (process.env.NODE_ENV !== 'production') {
   PropType = {
+    calendarProps: _propTypes["default"].shape({}),
     defaultValue: _propTypes["default"].string,
     disabled: _propTypes["default"].bool,
+    dropProps: _propTypes["default"].shape({}),
     format: _propTypes["default"].oneOf(['12', '24']),
     id: _propTypes["default"].string,
     locale: _propTypes["default"].string,

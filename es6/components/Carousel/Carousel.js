@@ -142,7 +142,7 @@ var Carousel = function Carousel(_ref) {
       }, play);
       timerRef.current = timer;
       return function () {
-        clearTimeout(timer);
+        clearInterval(timer);
       };
     }
     return function () {};

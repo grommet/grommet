@@ -69,6 +69,19 @@ type BoxStateThemeType = Pick<
   'background' | 'border' | 'elevation' | 'pad' | 'round'
 >;
 
+type PageKindThemeType = {
+  alignSelf?: AlignContentType;
+  width?:
+    | string
+    | {
+        min: string;
+        max: string;
+      };
+  small?: BoxProps;
+  medium?: BoxProps;
+  large?: BoxProps;
+};
+
 /** Text presentation properties shared by themeable component text parts. */
 type TextThemeType = Pick<TextProps, 'color' | 'size' | 'weight'>;
 
@@ -81,14 +94,14 @@ export declare const generate: (
 /**
  * ExtendProps represents the props that will be provided to an ExtendType.
  */
-type ExtendProps<TProps> = TProps & { theme: ThemeType };
+export type ExtendProps<TProps> = TProps & { theme: ThemeType };
 
 /**
  * ExtendValue represents a valid `extend` value, which can be a CSS string or a
  * styled-components interpolation. In the theme an ExtendValue can be provided
  * directly to `extend` or it can be computed as the result of an ExtendFn.
  */
-type ExtendValue<TProps> = Exclude<
+export type ExtendValue<TProps> = Exclude<
   Interpolation<ExtendProps<TProps>>,
   (...args: any[]) => any
 >;
@@ -97,7 +110,7 @@ type ExtendValue<TProps> = Exclude<
  * ExtendFn represents a function passed to `extend`. These functions receive
  * props and produce an ExtendValue.
  */
-type ExtendFn<TProps> = {
+export type ExtendFn<TProps> = {
   bivarianceHack(props: ExtendProps<TProps>): ExtendValue<TProps>;
 }['bivarianceHack'];
 
@@ -110,7 +123,7 @@ type ExtendFn<TProps> = {
  * * An array of styled-components interpolations (usually returned by the styled-components `css` helper function)
  * * A function taking props and returning one of the above values
  */
-type ExtendType<TProps = Record<string, any>> =
+export type ExtendType<TProps = Record<string, any>> =
   | ExtendValue<TProps>
   | ExtendFn<TProps>;
 
@@ -965,7 +978,9 @@ export interface ThemeType {
     };
   };
   checkBoxGroup?: {
-    container?: BoxProps;
+    container?: BoxProps & {
+      extend?: ExtendType;
+    };
   };
   clock?: {
     analog?: {
@@ -1133,6 +1148,7 @@ export interface ThemeType {
       };
     };
     drop?: {
+      height?: string;
       pad?: PadType;
       gap?: GapType;
       border?: {
@@ -1866,18 +1882,14 @@ export interface ThemeType {
     };
   };
   page?: {
-    [key: string]: {
-      alignSelf?: AlignContentType;
-      width?:
-        | string
-        | {
-            min: string;
-            max: string;
-          };
-      small?: BoxProps;
-      medium?: BoxProps;
-      large?: BoxProps;
-    };
+    container?: BoxPartThemeType & Pick<BoxProps, 'gap'>;
+    wide?: PageKindThemeType;
+    narrow?: PageKindThemeType;
+    full?: PageKindThemeType;
+    [key: string]:
+      | PageKindThemeType
+      | (BoxPartThemeType & Pick<BoxProps, 'gap'>)
+      | undefined;
   };
   pageHeader?: {
     actions?: BoxProps;

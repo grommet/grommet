@@ -54,7 +54,7 @@ export var ArrayOfFormFields = function ArrayOfFormFields() {
         align: "center"
       }, /*#__PURE__*/React.createElement(FormField, {
         label: "Phone Number",
-        htmlFor: "phone number",
+        htmlFor: "phone-number-" + index,
         name: "phones[" + index + "].number",
         required: true,
         validate: [{
@@ -65,12 +65,12 @@ export var ArrayOfFormFields = function ArrayOfFormFields() {
         }]
       }, /*#__PURE__*/React.createElement(TextInput, {
         "aria-required": true,
-        id: "phone number",
-        name: "phone number",
+        id: "phone-number-" + index,
+        name: "phones[" + index + "].number",
         type: "tel"
       })), /*#__PURE__*/React.createElement(FormField, {
         label: "Extension",
-        htmlFor: "extension",
+        htmlFor: "extension-" + index,
         name: "phones[" + index + "].ext",
         validate: [{
           regexp: /^[0-9]*$/
@@ -79,8 +79,8 @@ export var ArrayOfFormFields = function ArrayOfFormFields() {
           return undefined;
         }]
       }, /*#__PURE__*/React.createElement(TextInput, {
-        id: "extension",
-        name: "extension",
+        id: "extension-" + index,
+        name: "phones[" + index + "].ext",
         type: "tel"
       })), /*#__PURE__*/React.createElement(Box, null, /*#__PURE__*/React.createElement(Button, {
         icon: /*#__PURE__*/React.createElement(Trash, null),

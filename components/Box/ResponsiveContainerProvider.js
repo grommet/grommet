@@ -19,7 +19,7 @@ var ResponsiveContainerProvider = exports.ResponsiveContainerProvider = function
     children = _ref.children;
   var _useState = (0, _react.useState)(function () {
       var _theme$global;
-      return (0, _responsive.deviceResponsive)(navigator.userAgent, theme) || (theme == null || (_theme$global = theme.global) == null ? void 0 : _theme$global.deviceBreakpoints.tablet);
+      return (0, _responsive.deviceResponsive)(typeof navigator !== 'undefined' ? navigator.userAgent : undefined, theme) || (theme == null || (_theme$global = theme.global) == null ? void 0 : _theme$global.deviceBreakpoints.tablet);
     }),
     value = _useState[0],
     setValue = _useState[1];

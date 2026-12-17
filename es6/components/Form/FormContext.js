@@ -19,12 +19,17 @@ var useFormInput = function useFormInput(_ref) {
     if (initialValue !== undefined) setValue(nextValue);
   }];
 };
+
+// When a FormField is disabled, its error should be suppressed. This mirrors
+// the behavior of the useFormField() provided by Form, so that a disabled
+// FormField behaves the same whether or not it is inside a Form. The info is
+// intentionally left alone.
 var useFormField = function useFormField(_ref2) {
   var error = _ref2.error,
     info = _ref2.info,
     disabled = _ref2.disabled;
   return {
-    error: error,
+    error: disabled ? undefined : error,
     info: info,
     disabled: disabled
   };

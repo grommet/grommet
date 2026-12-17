@@ -62,7 +62,7 @@ describe('FileInput', () => {
         expect(
           rules.some(
             (rule) =>
-              rule.style?.border === 'none' &&
+              rule.style?.border?.includes('#3e4550') &&
               Array.from(surface.classList).some((className) =>
                 rule.selectorText?.includes(`.${className}.${className}`),
               ),

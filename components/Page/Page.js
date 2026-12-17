@@ -32,7 +32,7 @@ var Page = exports.Page = function Page(_ref) {
     value: contentValue
   }, /*#__PURE__*/_react["default"].createElement(_Box.Box, _extends({
     fill: "horizontal"
-  }, rest)));
+  }, theme.page.container, rest)));
 };
 Page.displayName = 'Page';
 Page.propTypes = _propTypes.PagePropTypes;

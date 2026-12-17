@@ -1,7 +1,7 @@
 "use strict";
 
 exports.__esModule = true;
-exports.StyledDateTimeInputSeparator = exports.StyledDateTimeInputSegment = exports.StyledDateTimeInputField = exports.StyledDateTimeInputDisplay = exports.StyledDateTimeInputContainer = exports.StyledDateTimeInput = void 0;
+exports.StyledDateTimeInputTimeCell = exports.StyledDateTimeInputSeparator = exports.StyledDateTimeInputSegment = exports.StyledDateTimeInputField = exports.StyledDateTimeInputDisplay = exports.StyledDateTimeInputContainer = exports.StyledDateTimeInput = void 0;
 var _styledComponents = _interopRequireWildcard(require("styled-components"));
 var _utils = require("../../utils");
 var _Box = require("../Box");
@@ -34,17 +34,26 @@ var StyledDateTimeInputContainer = exports.StyledDateTimeInputContainer = (0, _s
 }, function (props) {
   return props.focusIndicator !== false && (0, _styledComponents.css)(["&:focus-within:not(:has(button:focus-visible)){", "}"], (0, _utils.focusStyle)());
 });
+
+// Adds no height to the picker row, so the calendar sets it; the time
+// columns fill and scroll within it.
+var StyledDateTimeInputTimeCell = exports.StyledDateTimeInputTimeCell = (0, _styledComponents["default"])(_Box.Box).withConfig({
+  displayName: "StyledDateTimeInput__StyledDateTimeInputTimeCell",
+  componentId: "sc-d6m1ya-1"
+})(["height:0;min-height:max(100%,", ");"], function (props) {
+  return props.theme.global.size.xsmall;
+});
 var StyledDateTimeInput = exports.StyledDateTimeInput = _styledComponents["default"].input.withConfig(_utils.styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput",
-  componentId: "sc-d6m1ya-1"
+  componentId: "sc-d6m1ya-2"
 })(["", " ", " position:relative;pointer-events:none;color:transparent;caret-color:transparent;text-shadow:none;&::selection{background:transparent;color:transparent;}&::placeholder{color:transparent;}"], _utils.inputStyle, _utils.plainInputStyle);
 var StyledDateTimeInputField = exports.StyledDateTimeInputField = _styledComponents["default"].div.withConfig(_utils.styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputField",
-  componentId: "sc-d6m1ya-2"
+  componentId: "sc-d6m1ya-3"
 })(["position:relative;flex:1 1 auto;min-width:0;"]);
 var StyledDateTimeInputDisplay = exports.StyledDateTimeInputDisplay = _styledComponents["default"].div.withConfig(_utils.styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputDisplay",
-  componentId: "sc-d6m1ya-3"
+  componentId: "sc-d6m1ya-4"
 })(["position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;", ""], function (props) {
   var inputPad = props.theme.global.input.pad;
   if (inputPad !== undefined) return (0, _utils.edgeStyle)('padding', inputPad, props.responsive, props.theme.box.responsiveBreakpoint, props.theme);
@@ -52,7 +61,7 @@ var StyledDateTimeInputDisplay = exports.StyledDateTimeInputDisplay = _styledCom
 });
 var StyledDateTimeInputSeparator = exports.StyledDateTimeInputSeparator = _styledComponents["default"].span.withConfig(_utils.styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputSeparator",
-  componentId: "sc-d6m1ya-4"
+  componentId: "sc-d6m1ya-5"
 })(["display:inline-flex;align-items:center;line-height:inherit;color:", ";padding-inline:", ";", ""], function (props) {
   return (0, _utils.normalizeColor)(props.$filled ? 'text' : props.theme.global.colors.placeholder, props.theme);
 }, function (props) {
@@ -63,7 +72,7 @@ var StyledDateTimeInputSeparator = exports.StyledDateTimeInputSeparator = _style
 });
 var StyledDateTimeInputSegment = exports.StyledDateTimeInputSegment = _styledComponents["default"].span.withConfig(_utils.styledComponentsConfig).withConfig({
   displayName: "StyledDateTimeInput__StyledDateTimeInputSegment",
-  componentId: "sc-d6m1ya-5"
+  componentId: "sc-d6m1ya-6"
 })(["&:focus{outline:none;}display:inline-flex;align-items:center;position:relative;line-height:inherit;color:", ";", " ", ""], function (props) {
   return (0, _utils.normalizeColor)(props.$filled ? 'text' : props.theme.global.colors.placeholder, props.theme);
 }, function (props) {

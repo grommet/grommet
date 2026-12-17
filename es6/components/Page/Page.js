@@ -27,7 +27,7 @@ var Page = function Page(_ref) {
     value: contentValue
   }, /*#__PURE__*/React.createElement(Box, _extends({
     fill: "horizontal"
-  }, rest)));
+  }, theme.page.container, rest)));
 };
 Page.displayName = 'Page';
 Page.propTypes = PagePropTypes;

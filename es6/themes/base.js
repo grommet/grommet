@@ -1174,7 +1174,7 @@ export var generate = function generate(baseSpacing, scale) {
         }
       },
       drop: {
-        height: 'medium',
+        // height: undefined,
         pad: 'small',
         gap: 'small',
         border: {
@@ -1967,6 +1967,9 @@ export var generate = function generate(baseSpacing, scale) {
       }
     },
     page: {
+      container: {
+        // any BoxPartThemeType and gap
+      },
       wide: {
         alignSelf: 'center',
         width: {

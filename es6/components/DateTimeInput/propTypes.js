@@ -4,8 +4,10 @@ import PropTypes from 'prop-types';
 var PropType = {};
 if (process.env.NODE_ENV !== 'production') {
   PropType = {
+    calendarProps: PropTypes.shape({}),
     defaultValue: PropTypes.string,
     disabled: PropTypes.bool,
+    dropProps: PropTypes.shape({}),
     format: PropTypes.oneOf(['12', '24']),
     id: PropTypes.string,
     locale: PropTypes.string,
