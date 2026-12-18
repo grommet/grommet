@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
+/* eslint-disable import/no-extraneous-dependencies */
 import del from 'del';
 import fs from 'fs-extra';
 import { simpleGit as git } from 'simple-git';
@@ -19,7 +20,10 @@ if (process.env.CI) {
       .then(() => git(localFolder).add(['--all', '.']))
       .then(() => git(localFolder).commit('stable updated'))
       .then(() => git(localFolder).push('origin', 'stable'))
-      .catch((err) => console.error('failed: ', err));
+      .catch((err) => {
+        console.error('failed: ', err);
+        process.exitCode = 1;
+      });
   });
 } else {
   console.warn(
