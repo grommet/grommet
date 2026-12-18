@@ -214,6 +214,9 @@ const MaskedInput = forwardRef(
     useEffect(() => {
       if (focus) {
         const timer = setTimeout(() => {
+          // the input can be gone when this fires, e.g. when it was just
+          // unmounted and React has not run the effect cleanup yet
+          if (!inputRef.current) return;
           // determine which mask element the caret is at
           const caretIndex = inputRef.current.selectionStart;
           let maskIndex;
