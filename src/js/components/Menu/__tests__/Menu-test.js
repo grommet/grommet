@@ -684,4 +684,42 @@ describe('Menu', () => {
 
     expectPortal('test-menu__drop').toMatchSnapshot();
   });
+
+  const kindTheme = {
+    global: { colors: { control: '#123456' } },
+    button: {
+      default: { color: '#000000' },
+      secondary: { color: '#00ff00' },
+      disabled: { color: '#999999', opacity: 1 },
+    },
+  };
+
+  test('icon color comes from the button kind when unset in the theme', () => {
+    render(
+      <Grommet theme={{ ...kindTheme, menu: { icons: { color: undefined } } }}>
+        <Menu kind="secondary" label="Kind" items={[{ label: 'Item 1' }]} />
+        <Menu disabled label="Disabled" items={[{ label: 'Item 2' }]} />
+        <Menu label="Default" items={[{ label: 'Item 3' }]} />
+      </Grommet>,
+    );
+
+    const [kindIcon, disabledIcon, defaultIcon] =
+      screen.getAllByLabelText('FormDown');
+    expect(kindIcon).toHaveStyleRule('stroke', '#00ff00');
+    expect(disabledIcon).toHaveStyleRule('stroke', '#999999');
+    expect(defaultIcon).toHaveStyleRule('stroke', '#000000');
+  });
+
+  test('icon color stays control when the theme does not unset it', () => {
+    render(
+      <Grommet theme={kindTheme}>
+        <Menu kind="secondary" label="Kind" items={[{ label: 'Item 1' }]} />
+        <Menu disabled label="Disabled" items={[{ label: 'Item 2' }]} />
+      </Grommet>,
+    );
+
+    screen.getAllByLabelText('FormDown').forEach((menuIcon) => {
+      expect(menuIcon).toHaveStyleRule('stroke', '#123456');
+    });
+  });
 });
