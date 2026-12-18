@@ -47,7 +47,7 @@ export const ArrayOfFormFields = () => {
       >
         <FormField
           label="Phone Number"
-          htmlFor="phone number"
+          htmlFor={`phone-number-${index}`}
           name={`phones[${index}].number`}
           required
           validate={[
@@ -60,14 +60,14 @@ export const ArrayOfFormFields = () => {
         >
           <TextInput
             aria-required
-            id="phone number"
-            name="phone number"
+            id={`phone-number-${index}`}
+            name={`phones[${index}].number`}
             type="tel"
           />
         </FormField>
         <FormField
           label="Extension"
-          htmlFor="extension"
+          htmlFor={`extension-${index}`}
           name={`phones[${index}].ext`}
           validate={[
             { regexp: /^[0-9]*$/ },
@@ -77,7 +77,11 @@ export const ArrayOfFormFields = () => {
             },
           ]}
         >
-          <TextInput id="extension" name="extension" type="tel" />
+          <TextInput
+            id={`extension-${index}`}
+            name={`phones[${index}].ext`}
+            type="tel"
+          />
         </FormField>
         <Box>
           <Button

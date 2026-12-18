@@ -1,12 +1,30 @@
+# 2.60.0
+
+General:
+
+- Added `extend` to the theme type for `checkBoxGroup.container`, matching its existing runtime support. (#8258)
+- Added `theme.page.container` styling to the outer Page, allowing Page props such as `pad="none"` to override theme defaults.(#8263)
+- Exported `ExtendType`, `ExtendFn`, `ExtendValue`, and `ExtendProps` from grommet for use with theme types. (#8262)
+- Fixed server-side rendering for Box with `responsive="container"` by safely handling environments without navigator. (#8073)
+- Fixed `disabled` FormField components outside a Form to suppress validation `errors`, matching their behavior inside a Form. (#8247)
+- Fixed Carousel autoplay cleanup to correctly clear its interval when the effect runs again or the component unmounts. (#8018)
+- Fixed TimeInput focus navigation when an overflowing digit moves into the last time section. (#8260)
+
+Beta - APIs are subject to change:
+
+- Added `calendarProps` and `dropProps` to DateTimeInput so consumers can customize its calendar and drop. The `locale` prop now also applies to the calendar. Updated the drop layout so calendar sizing follows the theme and `calendarProps.size;` themes that set `dateTimeInput.drop.height` retain a fixed-height layout. (#8230)
+
 # 2.59.0
 
 General:
+
 - Added a `clear` prop to TextInput. (#8189)
 - Added theme support for fine-grained FormField, CheckBox, and RadioButton appearance controls. (#8232)
 - Fixed the TypeScript type of RangeSelectors `onChange`. (#8231)
-- Enhanced Cards to extend GridProps. (#8226) 
+- Enhanced Cards to extend GridProps. (#8226)
 
 Stepper - officially out of beta:
+
 - Added progressive reveal for nested Stepper sub-steps. (#8212)
 - Added a localized “completed” status to Stepper. (#8233)
 - Enhanced Stepper APIs and theming with exported StepperStep, clearer composable step props, StepperStep type exports, configurable connector gaps, and broader Box and Text theme support. (#8215, #8243, #8244)
@@ -14,7 +32,6 @@ Stepper - officially out of beta:
 - Enhanced Stepper connector alignment for indicator border widths and configurable gaps. (#8246)
 - Fixed Stepper screen-reader announcements for nested hierarchy, parent numbering, and error status. (#8238)
 - Fixed Stepper connector rendering for wrapped labels and nested sub-steps. (#8208)
-
 
 # 2.58.0
 
