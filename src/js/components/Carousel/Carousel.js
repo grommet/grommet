@@ -255,7 +255,9 @@ const Carousel = ({
               }
               a11yTitle={format({
                 id: 'carousel.previous',
-                values: { slide: activeIndex },
+                values: {
+                  slide: activeIndex === 0 ? lastIndex + 1 : activeIndex,
+                },
               })}
               plain
               disabled={previousIconDisabled}
@@ -290,7 +292,9 @@ const Carousel = ({
               }
               a11yTitle={format({
                 id: 'carousel.next',
-                values: { slide: activeIndex + 2 },
+                values: {
+                  slide: activeIndex === lastIndex ? 1 : activeIndex + 2,
+                },
               })}
               plain
               disabled={nextIconDisabled}
