@@ -6,6 +6,7 @@ import { ResponsiveContext } from '../../contexts/ResponsiveContext';
 import { NameValueListContext } from './NameValueListContext';
 import { isSmall } from '../../utils/responsive';
 import { useThemeValue } from '../../utils/useThemeValue';
+import { NameValueListType } from './propTypes';
 
 const NameValueList = forwardRef(
   (
@@ -76,5 +77,6 @@ const NameValueList = forwardRef(
 );
 
 NameValueList.displayName = 'NameValueList';
+NameValueList.propTypes = NameValueListType;
 
 export { NameValueList };

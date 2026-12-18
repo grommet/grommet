@@ -109,6 +109,6 @@ const Meter = forwardRef(
 );
 
 Meter.displayName = 'Meter';
-Meter.prototype = MeterPropTypes;
+Meter.propTypes = MeterPropTypes;
 
 export { Meter };

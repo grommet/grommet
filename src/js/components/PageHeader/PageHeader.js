@@ -9,6 +9,7 @@ import { Grid } from '../Grid';
 import { Paragraph } from '../Paragraph';
 import { ResponsiveContext } from '../../contexts/ResponsiveContext';
 import { useThemeValue } from '../../utils/useThemeValue';
+import { PageHeaderPropTypes } from './propTypes';
 
 const sizeStyle = (size, feature, theme, breakpoint) => {
   const style = {
@@ -105,5 +106,6 @@ const PageHeader = forwardRef(
 );
 
 PageHeader.displayName = 'PageHeader';
+PageHeader.propTypes = PageHeaderPropTypes;
 
 export { PageHeader };

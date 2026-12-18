@@ -9,7 +9,7 @@ if (process.env.NODE_ENV !== 'production') {
   PropType = {
     ...genericProps,
     actions: PropTypes.element,
-    gridProps: GridPropTypes,
+    gridProps: PropTypes.shape(GridPropTypes),
     parent: PropTypes.element,
     responsive: PropTypes.bool,
     size: PropTypes.oneOf(['small', 'medium', 'large']),

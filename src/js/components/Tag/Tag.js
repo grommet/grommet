@@ -119,6 +119,6 @@ const Tag = forwardRef(
 );
 
 Tag.displayName = 'Tag';
-Tag.prototype = TagPropTypes;
+Tag.propTypes = TagPropTypes;
 
 export { Tag };
