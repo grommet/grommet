@@ -8,7 +8,7 @@ import 'jest-styled-components';
 import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
 
-import { render, fireEvent, screen } from '@testing-library/react';
+import { render, fireEvent, screen, within } from '@testing-library/react';
 
 import { Grommet } from '../../Grommet';
 import { Select } from '../../Select';
@@ -614,6 +614,33 @@ describe('Pagination', () => {
       </Grommet>,
     );
 
+    expect(asFragment()).toMatchSnapshot();
+  });
+
+  test('should not apply theme input border to the step value', () => {
+    const customTheme = {
+      global: {
+        input: {
+          border: {
+            color: 'red',
+          },
+        },
+      },
+    };
+
+    const { asFragment } = render(
+      <Grommet theme={customTheme}>
+        <Pagination numberItems={NUM_ITEMS} stepOptions />
+      </Grommet>,
+    );
+
+    const stepSelect = screen.getByRole('button', {
+      name: 'Items per page; Selected: 10',
+    });
+    expect(stepSelect).toHaveStyleRule('border', 'solid 1px red');
+    expect(
+      within(stepSelect).getByText('10').parentElement,
+    ).not.toHaveStyleRule('border', 'solid 1px red');
     expect(asFragment()).toMatchSnapshot();
   });
 });

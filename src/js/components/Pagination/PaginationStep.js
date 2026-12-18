@@ -30,7 +30,7 @@ export const PaginationStep = ({
         value={step}
         aria-label={formatMessage({ id: 'pagination.stepLabel', messages })}
         valueLabel={
-          <Box {...theme.global.input} pad={theme.global.input.padding}>
+          <Box pad={theme.global.input.padding}>
             <Text {...theme.global.input.font}>{step}</Text>
           </Box>
         }
