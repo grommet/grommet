@@ -79,6 +79,13 @@ const getValue = (item, index, key) => {
   return undefined;
 };
 
+// 0 can be a legitimate id, so only fall back to the index for values that
+// most likely mean "no key": undefined, null or an empty string.
+const getItemKey = (item, index, itemKey) => {
+  const value = getValue(item, index, itemKey);
+  return value === undefined || value === null || value === '' ? index : value;
+};
+
 const reorder = (array, pinnedArray, source, target) => {
   const result = array.slice(0);
   const tmp = result[source];
@@ -209,7 +216,7 @@ const List = React.forwardRef(
         return [currentData, { data: pinnedData, indexes: pinnedIndexes }];
 
       currentData.forEach((item, index) => {
-        const key = getValue(item, index, itemKey);
+        const key = getItemKey(item, index, itemKey);
         const isPinned = Array.isArray(pinned)
           ? pinned.includes(key)
           : typeof pinned === 'object' && pinned?.items?.includes(key);
@@ -275,7 +282,7 @@ const List = React.forwardRef(
           }
         } else if (
           disabledItems?.includes(
-            getValue(data[nextFocused], nextFocused, itemKey),
+            getItemKey(data[nextFocused], nextFocused, itemKey),
           )
         ) {
           event.preventDefault();
@@ -389,7 +396,7 @@ const List = React.forwardRef(
                 let content;
                 let boxProps = {};
 
-                const key = getValue(item, index, itemKey) || index;
+                const key = getItemKey(item, index, itemKey);
                 let isPinned;
                 if (
                   (Array.isArray(pinned) && pinned.length > 0) ||
