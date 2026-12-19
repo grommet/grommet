@@ -389,7 +389,12 @@ const List = React.forwardRef(
                 let content;
                 let boxProps = {};
 
-                const key = getValue(item, index, itemKey) || index;
+                const itemKeyValue = getValue(item, index, itemKey);
+                // primaryKey can be a render function returning an element,
+                // which can't be used as a React key
+                const key =
+                  (!React.isValidElement(itemKeyValue) && itemKeyValue) ||
+                  index;
                 let isPinned;
                 if (
                   (Array.isArray(pinned) && pinned.length > 0) ||
