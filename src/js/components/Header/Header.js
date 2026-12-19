@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { findScrollParent, useForwardedRef } from '../../utils';
 import { Box } from '../Box';
 import { useThemeValue } from '../../utils/useThemeValue';
+import { HeaderPropTypes } from './propTypes';
 
 const Header = React.forwardRef(({ sticky, ...rest }, ref) => {
   const { theme } = useThemeValue();
@@ -60,5 +61,6 @@ const Header = React.forwardRef(({ sticky, ...rest }, ref) => {
 });
 
 Header.displayName = 'Header';
+Header.propTypes = HeaderPropTypes;
 
 export { Header };

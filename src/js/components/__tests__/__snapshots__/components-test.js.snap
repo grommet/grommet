@@ -546,6 +546,9 @@ exports[`Components loads 1`] = `
   },
   "Header": {
     "$$typeof": Symbol(react.forward_ref),
+    "propTypes": {
+      "sticky": [Function],
+    },
     "render": [Function],
   },
   "Heading": {
@@ -688,7 +691,7 @@ exports[`Components loads 1`] = `
   },
   "Meter": {
     "$$typeof": Symbol(react.forward_ref),
-    "prototype": {
+    "propTypes": {
       "a11yTitle": [Function],
       "alignSelf": [Function],
       "background": [Function],
@@ -710,6 +713,13 @@ exports[`Components loads 1`] = `
   },
   "NameValueList": {
     "$$typeof": Symbol(react.forward_ref),
+    "propTypes": {
+      "align": [Function],
+      "layout": [Function],
+      "nameProps": [Function],
+      "pairProps": [Function],
+      "valueProps": [Function],
+    },
     "render": [Function],
   },
   "NameValuePair": [Function],
@@ -732,6 +742,20 @@ exports[`Components loads 1`] = `
   },
   "PageHeader": {
     "$$typeof": Symbol(react.forward_ref),
+    "propTypes": {
+      "a11yTitle": [Function],
+      "actions": [Function],
+      "alignSelf": [Function],
+      "gridArea": [Function],
+      "gridProps": [Function],
+      "level": [Function],
+      "margin": [Function],
+      "parent": [Function],
+      "responsive": [Function],
+      "size": [Function],
+      "subtitle": [Function],
+      "title": [Function],
+    },
     "render": [Function],
   },
   "Pagination": {
@@ -756,7 +780,7 @@ exports[`Components loads 1`] = `
   },
   "Paragraph": {
     "$$typeof": Symbol(react.forward_ref),
-    "prototype": {
+    "propTypes": {
       "a11yTitle": [Function],
       "alignSelf": [Function],
       "color": [Function],
@@ -1136,7 +1160,7 @@ exports[`Components loads 1`] = `
   },
   "Tag": {
     "$$typeof": Symbol(react.forward_ref),
-    "prototype": {
+    "propTypes": {
       "children": [Function],
       "messages": [Function],
       "name": [Function],

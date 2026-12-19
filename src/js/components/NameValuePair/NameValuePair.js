@@ -7,6 +7,7 @@ import { ResponsiveContext } from '../../contexts/ResponsiveContext';
 import { NameValueListContext } from '../NameValueList/NameValueListContext';
 import { isSmall } from '../../utils/responsive';
 import { useThemeValue } from '../../utils/useThemeValue';
+import { NameValuePairType } from './propTypes';
 
 const NameValuePair = ({ children, name: nameProp }) => {
   const { nameProps, pairProps, valueProps } = useContext(NameValueListContext);
@@ -78,5 +79,7 @@ const NameValuePair = ({ children, name: nameProp }) => {
     </Container>
   );
 };
+
+NameValuePair.propTypes = NameValuePairType;
 
 export { NameValuePair };
