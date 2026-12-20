@@ -651,4 +651,26 @@ describe('Tabs', () => {
       'custom-tab-id',
     );
   });
+
+  test('should render a Tab wrapped in a component', () => {
+    const WrappedTab = () => (
+      <Tab title="Tab 1">
+        <span>Tab body 1</span>
+        <span>Tab body 2</span>
+      </Tab>
+    );
+
+    expect(() =>
+      render(
+        <Grommet>
+          <Tabs>
+            <WrappedTab />
+          </Tabs>
+        </Grommet>,
+      ),
+    ).not.toThrow();
+
+    expect(screen.getByText('Tab body 1')).toBeInTheDocument();
+    expect(screen.getByText('Tab body 2')).toBeInTheDocument();
+  });
 });

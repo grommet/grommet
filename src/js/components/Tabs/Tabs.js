@@ -465,18 +465,27 @@ const Tabs = forwardRef(
       ],
     );
 
-    const tabs = React.Children.map(children, (child, index) => (
-      <TabsContext.Provider value={getTabsContext(index)}>
-        {/* possible to have undefined child. in that case, you can't
-        do cloneElement */}
-        {child
-          ? // cloneElement is needed for backward compatibility with custom
-            // styled components that rely on props.active. We should reassess
-            // if it is still necessary in our next major release.
-            React.cloneElement(child, { active: resolvedActiveIndex === index })
-          : child}
-      </TabsContext.Provider>
-    ));
+    // Memoized so that state changes in Tabs, such as a Tab setting the active
+    // content, don't re-render the children. A component wrapping a Tab creates
+    // new content each time it renders, which would cause an infinite loop.
+    const tabs = useMemo(
+      () =>
+        React.Children.map(children, (child, index) => (
+          <TabsContext.Provider value={getTabsContext(index)}>
+            {/* possible to have undefined child. in that case, you can't
+            do cloneElement */}
+            {child
+              ? // cloneElement is needed for backward compatibility with custom
+                // styled components that rely on props.active. We should
+                // reassess if it is still necessary in our next major release.
+                React.cloneElement(child, {
+                  active: resolvedActiveIndex === index,
+                })
+              : child}
+          </TabsContext.Provider>
+        )),
+      [children, getTabsContext, resolvedActiveIndex],
+    );
 
     const tabsHeaderStyles = {};
     if (theme.tabs.header && theme.tabs.header.border) {
