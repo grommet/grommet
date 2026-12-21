@@ -17,7 +17,7 @@ import { Button } from '../Button';
 import { DropButton } from '../DropButton';
 import { Keyboard } from '../Keyboard';
 import { Text } from '../Text';
-import { normalizeColor } from '../../utils';
+import { normalizeColor, useKeyboard } from '../../utils';
 import { MessageContext } from '../../contexts/MessageContext';
 import { MenuPropTypes } from './propTypes';
 import { useThemeValue } from '../../utils/useThemeValue';
@@ -83,6 +83,7 @@ const Menu = forwardRef((props, ref) => {
     ...rest
   } = props;
   const { theme, passThemeFlag } = useThemeValue();
+  const usingKeyboard = useKeyboard();
   const { format } = useContext(MessageContext);
   const iconColor = normalizeColor(theme.menu.icons.color || 'control', theme);
   const iconDisabledColor = normalizeColor(
@@ -301,7 +302,7 @@ const Menu = forwardRef((props, ref) => {
         }}
         a11yTitle={a11y || format({ id: 'menu.closeMenu', messages })}
         active={activeItemIndex === controlButtonIndex}
-        focusIndicator={false}
+        focusIndicator={!!usingKeyboard}
         hoverIndicator="background"
         onClick={onDropClose}
         onFocus={() => setActiveItemIndex(controlButtonIndex)}
@@ -355,7 +356,7 @@ const Menu = forwardRef((props, ref) => {
             setActiveItemIndex(index);
           }}
           active={activeItemIndex === index}
-          focusIndicator={false}
+          focusIndicator={!!usingKeyboard}
           plain={!child ? undefined : true}
           align="start"
           kind={!child ? 'option' : undefined}
