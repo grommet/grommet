@@ -18,7 +18,8 @@ const defaultFormat = (size) => {
   const factor = SI_CONVERSION_FACTOR;
   let index = 0;
   let num = size;
-  while (num >= factor && index < units.length - 1) {
+  // compare the value as shown: 999,999 bytes is 1.0 MB, not 1000.0 KB
+  while (Number(num.toFixed(1)) >= factor && index < units.length - 1) {
     num /= factor;
     index += 1;
   }
