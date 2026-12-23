@@ -653,7 +653,11 @@ const TextInput = forwardRef(
         // lets the actions group follow the text direction; "auto" would
         // resolve against the container's own (empty) text, so skip it
         dir={dir !== 'auto' ? dir : undefined}
+        $inputDisabled={disabled}
         hasButton={!!actionsGroup}
+        icon={showTextInputIcon && !hasActionsGroup ? icon : undefined}
+        reverse={iconOnRight}
+        size={rest.size}
         readOnlyProp={readOnly} // readOnlyProp to avoid passing to DOM
         readOnlyCopy={readOnlyCopy}
         plain={plain}
@@ -680,6 +684,7 @@ const TextInput = forwardRef(
         )}
         <Keyboard target={focus ? 'document' : undefined} {...keyboardProps}>
           <StyledTextInput
+            $inputInner={readOnly || hasActionsGroup}
             aria-label={a11yTitle}
             ref={inputRef}
             dir={dir}
