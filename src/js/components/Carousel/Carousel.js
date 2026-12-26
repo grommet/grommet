@@ -203,6 +203,7 @@ const Carousel = ({
           id: 'carousel.jump',
           values: { slide: index + 1 },
         })}
+        aria-current={activeIndex === index ? 'true' : undefined}
         // eslint-disable-next-line react/no-array-index-key
         key={index}
         icon={
