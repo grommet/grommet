@@ -417,6 +417,7 @@ exports[`Carousel basic 1`] = `
             class="c12"
           >
             <button
+              aria-current="true"
               aria-label="Jump to slide 1"
               class="c13"
               type="button"
@@ -886,6 +887,7 @@ exports[`Carousel basic without grommet wrapper 1`] = `
           class="c11"
         >
           <button
+            aria-current="true"
             aria-label="Jump to slide 1"
             class="c12"
             type="button"

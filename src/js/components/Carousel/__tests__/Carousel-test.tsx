@@ -178,6 +178,58 @@ describe('Carousel', () => {
     expect(getSlideOne()).toBeVisible();
   });
 
+  test('sets aria-current on the active selector only', async () => {
+    jest.useFakeTimers();
+    const user = userEvent.setup({ delay: null });
+
+    render(
+      <Grommet>
+        <Carousel controls="selectors">
+          <div>Slide One</div>
+          <div>Slide Two</div>
+          <div>Slide Three</div>
+        </Carousel>
+      </Grommet>,
+    );
+
+    const [first, second, third] = screen.getAllByRole('button', {
+      name: /Jump to slide/i,
+    });
+    expect(first).toHaveAttribute('aria-current', 'true');
+    expect(second).not.toHaveAttribute('aria-current');
+    expect(third).not.toHaveAttribute('aria-current');
+
+    await user.click(third);
+    act(() => {
+      jest.advanceTimersByTime(1000);
+    });
+    expect(first).not.toHaveAttribute('aria-current');
+    expect(second).not.toHaveAttribute('aria-current');
+    expect(third).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('aria-current follows a controlled activeChild', () => {
+    const renderCarousel = (activeChild: number) => (
+      <Grommet>
+        <Carousel activeChild={activeChild}>
+          <div>Slide One</div>
+          <div>Slide Two</div>
+        </Carousel>
+      </Grommet>
+    );
+    const { rerender } = render(renderCarousel(0));
+
+    const [first, second] = screen.getAllByRole('button', {
+      name: /Jump to slide/i,
+    });
+    expect(first).toHaveAttribute('aria-current', 'true');
+    expect(second).not.toHaveAttribute('aria-current');
+
+    rerender(renderCarousel(1));
+    expect(first).not.toHaveAttribute('aria-current');
+    expect(second).toHaveAttribute('aria-current', 'true');
+  });
+
   test('play', async () => {
     jest.useFakeTimers();
     render(
