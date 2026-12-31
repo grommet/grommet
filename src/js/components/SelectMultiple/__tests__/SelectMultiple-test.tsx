@@ -383,6 +383,109 @@ describe('SelectMultiple', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
+  test('showSelectedInline with disabled disables inline checkboxes and prevents changes', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    const onOpen = jest.fn();
+    render(
+      <Grommet>
+        <SelectMultiple
+          options={['one', 'two', 'three', 'four', 'five', 'six']}
+          value={['one', 'two', 'three', 'four', 'five', 'six']}
+          disabled
+          showSelectedInline
+          onChange={onChange}
+          onOpen={onOpen}
+        />
+      </Grommet>,
+    );
+
+    const checkboxes = screen.getAllByRole('checkbox');
+    expect(checkboxes).toHaveLength(5);
+    checkboxes.forEach((checkbox) => {
+      expect(checkbox).toBeDisabled();
+    });
+
+    const firstOption = screen.getByRole('option', { name: /one selected/i });
+    expect(firstOption).toHaveAttribute('aria-disabled', 'true');
+    await user.click(firstOption);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(firstOption).toBeInTheDocument();
+
+    firstOption.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(onOpen).not.toHaveBeenCalled();
+
+    const showMoreButton = screen.getByRole('button', { name: /\+ 1 more/i });
+    expect(showMoreButton).toBeDisabled();
+    await user.click(showMoreButton);
+    expect(onOpen).not.toHaveBeenCalled();
+  });
+
+  test('showSelectedInline with disabled takes precedence over disabledKey and passes disabled to children', () => {
+    const childStates: Array<boolean | undefined> = [];
+    render(
+      <Grommet>
+        <SelectMultiple
+          options={[
+            { label: 'one', disabled: false },
+            { label: 'two', disabled: false },
+          ]}
+          labelKey="label"
+          disabledKey="disabled"
+          value={[{ label: 'one', disabled: false }]}
+          disabled
+          showSelectedInline
+        >
+          {(option, _index, _options, state) => {
+            childStates.push(state.disabled);
+            return <Box>{option.label}</Box>;
+          }}
+        </SelectMultiple>
+      </Grommet>,
+    );
+
+    expect(
+      screen.getByRole('option', { name: /one selected/i }),
+    ).toHaveAttribute('aria-disabled', 'true');
+    expect(childStates).toContain(true);
+    expect(childStates.every(Boolean)).toBe(true);
+  });
+
+  test('showSelectedInline disables previously selected checkboxes when disabled becomes true', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    const options = ['one', 'two'];
+    const { rerender } = render(
+      <Grommet>
+        <SelectMultiple
+          options={options}
+          value={['one']}
+          showSelectedInline
+          onChange={onChange}
+        />
+      </Grommet>,
+    );
+
+    expect(screen.getByRole('checkbox')).toBeEnabled();
+
+    rerender(
+      <Grommet>
+        <SelectMultiple
+          options={options}
+          value={['one']}
+          disabled
+          showSelectedInline
+          onChange={onChange}
+        />
+      </Grommet>,
+    );
+
+    expect(screen.getByRole('checkbox')).toBeDisabled();
+    await user.click(screen.getByRole('option', { name: /one selected/i }));
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   test('keyboard interactions', () => {
     // Mock scrollIntoView since JSDOM doesn't do layout.
     // https://github.com/jsdom/jsdom/issues/1695#issuecomment-449931788
