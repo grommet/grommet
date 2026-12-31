@@ -45,7 +45,9 @@ export const useDisabled = (disabled, disabledKey, options, valueKey) =>
     (index) => {
       const option = options[index];
       let result;
-      if (disabledKey) {
+      if (disabled === true) {
+        result = true;
+      } else if (disabledKey) {
         result = applyKey(option, disabledKey);
       } else if (Array.isArray(disabled)) {
         if (typeof disabled[0] === 'number') {

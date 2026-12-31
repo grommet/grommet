@@ -223,10 +223,10 @@ const SelectMultiple = forwardRef(
     useEffect(() => setOpen(openProp), [openProp]);
 
     const onRequestOpen = useCallback(() => {
-      if (open) return;
+      if (disabled === true || open) return;
       setOpen(true);
       if (onOpen) onOpen();
-    }, [onOpen, open]);
+    }, [disabled, onOpen, open]);
 
     // On drop close if sortSelectedOnClose is true, sort options so that
     // selected options appear first, followed by unselected options.

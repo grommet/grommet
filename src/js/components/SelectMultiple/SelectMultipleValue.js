@@ -250,6 +250,7 @@ const SelectMultipleValue = ({
       {value && value.length > theme.selectMultiple.maxInline && (
         <Box pad={theme.selectMultiple?.showMore?.pad} alignSelf="start">
           <Button
+            disabled={disabled === true || undefined}
             onClick={onRequestOpen}
             size="small"
             label={format({
